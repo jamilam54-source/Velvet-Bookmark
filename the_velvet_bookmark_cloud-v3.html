@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Velvet Bookmark — Private Literary Journal, Vintage Library & Cocktail Collection</title>
+  <meta name="theme-color" content="#321C47" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="The Velvet Bookmark" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Romantic Calligraphy & Vintage Serif Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <!-- React & Babel Standalone for Single-File Execution -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --lavender-bg: #F6F1FC;
+      --lavender-card: #FCF9FF;
+      --lavender-tint: #EDE3F9;
+      --lavender-deep: #321C47;
+      --violet-ink: #492E66;
+      --wisteria-muted: #7C609C;
+      --gold-foil: #C4A052;
+      --border-soft: #DECFF0;
+    }
+
+    body {
+      background-color: var(--lavender-bg);
+      color: var(--lavender-deep);
+      font-family: 'Lora', Georgia, serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(167, 134, 214, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(124, 96, 156, 0.20) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(114, 78, 156, 0.03) 0px, rgba(114, 78, 156, 0.03) 1px, transparent 1px, transparent 28px);
+      overflow-x: hidden;
+    }
+
+    .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-serif-body { font-family: 'Lora', Georgia, serif; }
+    .font-cursive { font-family: 'Great Vibes', 'Alex Brush', cursive; font-weight: 400; letter-spacing: 0.015em; }
+    .font-cursive-alt { font-family: 'Alex Brush', 'Pinyon Script', cursive; font-weight: 400; }
+
+    .paper-card {
+      background: linear-gradient(180deg, #FDFBFF 0%, #F5EEFC 100%);
+      border: 1px solid #DECFF0;
+      box-shadow: 0 10px 30px -10px rgba(50, 28, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .gold-border {
+      border: 1px solid rgba(196, 160, 82, 0.55);
+      box-shadow: inset 0 0 0 3px rgba(252, 249, 255, 0.8), inset 0 0 0 4px rgba(196, 160, 82, 0.28);
+    }
+
+    .lavender-shelf-wood {
+      background: linear-gradient(180deg, #3D2457 0%, #2B1740 55%, #1E0E2E 100%);
+      border-top: 2px solid #8A69B0;
+      box-shadow: 0 14px 28px rgba(30, 14, 46, 0.42), inset 0 2px 4px rgba(226, 208, 248, 0.22);
+    }
+
+    .book-spine-3d {
+      position: relative;
+      border-radius: 3px 5px 5px 3px;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 16%, rgba(16,6,28,0.28) 86%, rgba(12,4,22,0.52) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.25), inset 0 -3px 5px rgba(16,6,28,0.5), 4px 6px 14px rgba(22, 10, 36, 0.48);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .book-spine-3d:hover {
+      transform: translateY(-16px) scale(1.04) rotate(-1.5deg);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 18px 28px rgba(22, 10, 36, 0.62);
+      z-index: 30;
+    }
+
+    .book-cover-3d {
+      position: relative;
+      border-radius: 3px 10px 10px 3px;
+      box-shadow:
+        -3px 0 0 rgba(255,255,255,0.22) inset,
+        10px 0 18px rgba(20, 8, 34, 0.36) inset,
+        4px 4px 0 #F4ECF9,
+        6px 6px 0 #DECFF0,
+        8px 8px 0 #EFE5F8,
+        10px 12px 22px rgba(45, 24, 68, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .book-cover-3d:hover {
+      transform: translateY(-5px) rotate(-0.8deg);
+    }
+
+    .texture-leather {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(18, 6, 30, 0.14) 1px, transparent 0),
+        linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(18,6,30,0.34) 100%);
+      background-size: 6px 6px, 9px 9px, 100% 100%;
+    }
+
+    .texture-linen {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(18,6,30,0.06) 0px, rgba(18,6,30,0.06) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(18,6,30,0.26) 100%);
+    }
+
+    .foil-gold {
+      color: #F4DFAD;
+      text-shadow: 0 1px 1px rgba(24, 10, 38, 0.65);
+    }
+
+    .foil-silver {
+      color: #F1ECFA;
+      text-shadow: 0 1px 2px rgba(24, 10, 38, 0.7);
+    }
+
+    .foil-rose {
+      color: #F7D4E8;
+      text-shadow: 0 1px 1px rgba(24, 10, 38, 0.65);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EFE7F8; }
+    ::-webkit-scrollbar-thumb { background: #B89FD4; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8E6FB3; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+    <!-- Firebase App, Auth, and Firestore (Compat CDN for single-file HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // PASTE YOUR FIREBASE CONFIG HERE (from Firebase Console -> Project Settings)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4Lm2xtcIilhX0sV9Jsa5uVsDwT3MGaY",
+      authDomain: "the-velvet-bookmark.firebaseapp.com",
+      projectId: "the-velvet-bookmark",
+      storageBucket: "the-velvet-bookmark.firebasestorage.app",
+      messagingSenderId: "203431371671",
+      appId: "1:203431371671:web:191c7ab7c173791f255ad2",
+      measurementId: "G-JL0GT572S8"
+    };
+
+    window.fbConfigured =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("PASTE_YOUR") &&
+      window.firebase;
+
+    if (window.fbConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      window.fbAuth = firebase.auth();
+      window.fbDb = firebase.firestore();
+    }
+  </script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // Lightweight Icon wrapper using Lucide SVG paths
+    const Icon = ({ name, size = 18, className = '', fill = 'none' }) => {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (ref.current && window.lucide && window.lucide.icons[name]) {
+          const iconNode = window.lucide.icons[name];
+          const svg = window.lucide.createElement(iconNode);
+          svg.setAttribute('width', size);
+          svg.setAttribute('height', size);
+          if (fill !== 'none') svg.setAttribute('fill', fill);
+          ref.current.innerHTML = '';
+          ref.current.appendChild(svg);
+        }
+      }, [name, size, fill]);
+      return <span ref={ref} className={`inline-flex items-center justify-center shrink-0 ${className}`} />;
+    };
+
+    const PURPLE_PALETTE = [
+      { id: 'wisteria-mist', name: 'Wisteria Mist', hex: '#9D7EC4', group: 'Soft Lavender' },
+      { id: 'lavender-silk', name: 'Lavender Silk', hex: '#B497D6', group: 'Soft Lavender' },
+      { id: 'lilac-petal', name: 'Lilac Petal', hex: '#C7AEE6', group: 'Soft Lavender' },
+      { id: 'heather-bloom', name: 'Heather Bloom', hex: '#8B68B5', group: 'Soft Lavender' },
+      { id: 'amethyst-velvet', name: 'Amethyst Velvet', hex: '#734F9E', group: 'Royal Violet' },
+      { id: 'royal-iris', name: 'Royal Iris', hex: '#633E8F', group: 'Royal Violet' },
+      { id: 'byzantine-orchid', name: 'Byzantine Orchid', hex: '#864D9C', group: 'Royal Violet' },
+      { id: 'twilight-violet', name: 'Twilight Violet', hex: '#583A7E', group: 'Royal Violet' },
+      { id: 'midnight-plum', name: 'Midnight Plum', hex: '#432563', group: 'Deep Plum & Aubergine' },
+      { id: 'imperial-aubergine', name: 'Imperial Aubergine', hex: '#4D2259', group: 'Deep Plum & Aubergine' },
+      { id: 'mulberry-wine', name: 'Mulberry Wine', hex: '#662958', group: 'Deep Plum & Aubergine' },
+      { id: 'obsidian-fig', name: 'Obsidian Fig', hex: '#341A4D', group: 'Deep Plum & Aubergine' },
+    ];
+
+    const SHELF_CATEGORIES = [
+      'Currently Reading',
+      'Completed Reads',
+      'To Be Read',
+      'Favorite Books',
+      'Reread Collection',
+      'Abandoned Reads',
+      'Recommended Books',
+      'Special Collections',
+    ];
+
+    const DEFAULT_SETTINGS = {
+      nookName: 'The Velvet Bookmark',
+      subtitle: 'A Private Lavender Literary Journal, Vintage Library & Cocktail Parlor',
+      welcomeMessage: 'Step inside from the bustle of the world. Pour a chilled lavender coupe, open a clothbound volume, and let every story linger in violet ink.',
+      ownerInitials: 'V & B',
+      yearlyGoal: 24,
+      accentTheme: 'lavender',
+    };
+
+    const SEED_BOOKS = [
+      {
+        id: 'book-1',
+        title: 'The Secret History',
+        author: 'Donna Tartt',
+        genre: 'Literary Mystery & Dark Academia',
+        pubYear: '1992',
+        pageCount: 559,
+        currentPage: 342,
+        format: 'Hardcover',
+        shelf: 'Currently Reading',
+        isFavorite: true,
+        rating: 5,
+        spineColor: '#432563',
+        bindingStyle: 'leather',
+        foilColor: 'gold',
+        coverUrl: '',
+        dateStarted: '2026-11-18',
+        dateFinished: '',
+        notes: 'Autumn fog in Vermont, ancient Greek translations, and intoxicating moral ambiguity.',
+      },
+      {
+        id: 'book-2',
+        title: 'The Night Circus',
+        author: 'Erin Morgenstern',
+        genre: 'Romantic Fantasy',
+        pubYear: '2011',
+        pageCount: 387,
+        currentPage: 387,
+        format: 'Collector Hardcover',
+        shelf: 'Completed Reads',
+        isFavorite: true,
+        rating: 5,
+        spineColor: '#734F9E',
+        bindingStyle: 'linen',
+        foilColor: 'silver',
+        coverUrl: '',
+        dateStarted: '2026-10-02',
+        dateFinished: '2026-10-21',
+        notes: 'Striped tents appearing at midnight, spun sugar, clockwork illusions, and star-crossed enchantment.',
+      },
+      {
+        id: 'book-3',
+        title: 'The Shadow of the Wind',
+        author: 'Carlos Ruiz Zafón',
+        genre: 'Gothic Historical Fiction',
+        pubYear: '2001',
+        pageCount: 487,
+        currentPage: 487,
+        format: 'Paperback',
+        shelf: 'Completed Reads',
+        isFavorite: true,
+        rating: 5,
+        spineColor: '#4D2259',
+        bindingStyle: 'leather',
+        foilColor: 'gold',
+        coverUrl: '',
+        dateStarted: '2026-08-10',
+        dateFinished: '2026-09-04',
+        notes: 'The Cemetery of Forgotten Books in 1945 Barcelona—a love letter to reading itself.',
+      },
+      {
+        id: 'book-4',
+        title: 'A Gentleman in Moscow',
+        author: 'Amor Towles',
+        genre: 'Historical Fiction',
+        pubYear: '2016',
+        pageCount: 462,
+        currentPage: 0,
+        format: 'Hardcover',
+        shelf: 'To Be Read',
+        isFavorite: false,
+        rating: 0,
+        spineColor: '#9D7EC4',
+        bindingStyle: 'linen',
+        foilColor: 'rose',
+        coverUrl: '',
+        dateStarted: '',
+        dateFinished: '',
+        notes: 'Saved for a rainy Sunday afternoon with a velvet French 75.',
+      },
+      {
+        id: 'book-5',
+        title: 'Rebecca',
+        author: 'Daphne du Maurier',
+        genre: 'Gothic Romance',
+        pubYear: '1938',
+        pageCount: 449,
+        currentPage: 449,
+        format: 'Vintage Clothbound',
+        shelf: 'Reread Collection',
+        isFavorite: true,
+        rating: 5,
+        spineColor: '#662958',
+        bindingStyle: 'leather',
+        foilColor: 'rose',
+        coverUrl: '',
+        dateStarted: '2026-06-12',
+        dateFinished: '2026-06-29',
+        notes: 'Last night I dreamt I went to Manderley again. Unmatched gothic atmosphere.',
+      },
+    ];
+
+    const SEED_REVIEWS = [
+      {
+        id: 'rev-1',
+        bookId: 'book-2',
+        bookTitle: 'The Night Circus',
+        author: 'Erin Morgenstern',
+        rating: 5,
+        updatedAt: '2026-10-22',
+        firstImpressions: {
+          whyChose: 'Drawn in by the promise of a black-and-white nocturnal circus that arrives without warning.',
+          expectations: 'Expected a whimsical fairy tale; discovered a lush, sensory labyrinth of devotion and sacrifice.',
+          openingHook: 'The opening second-person invitation immediately transports you through the iron gates at dusk.',
+          writingImpression: 'Sumptuous, hypnotic, and deeply atmospheric—every paragraph tastes of caramel and night air.',
+        },
+        readingExperience: {
+          loved: 'The vignettes of individual tents—especially the Ice Garden and the Wishing Tree.',
+          disliked: 'Occasionally the shifting timelines required a moment to orient.',
+          pacing: 'Languid and dreamlike, meant to be savored slowly rather than rushed.',
+          characterConnection: 'Celia and Marco feel mythic yet tender; Isobel and Tsukiko stole every scene they entered.',
+          emotions: 'Wonder, bittersweet longing, and quiet awe.',
+          metExpectations: 'Surpassed them completely.',
+        },
+        characterCorner: {
+          favoriteChar: 'Tsukiko, the enigmatic contortionist with secrets woven into her past.',
+          leastFavoriteChar: 'Hector Bowen, whose cold ambition treats artistry as a weapon.',
+          mostRelatable: 'Bailey, enchanted from the moment he steps inside the tents.',
+          bestDevelopment: 'Marco, learning that true magic requires vulnerability rather than control.',
+          favoriteDynamic: 'Celia and Marco communicating through rival tents built purely for the other to admire.',
+        },
+        themes: {
+          majorThemes: 'Art as devotion, fate versus free will, and the permanence of beauty.',
+          hiddenMeanings: 'The circus itself is a living metaphor for a novel—an illusion sustained by shared belief.',
+          importantMessages: 'What we build with love outlives the games others force us to play.',
+          personalConnections: 'Reminds me why I collect physical books and keep a written journal.',
+          learned: 'Atmosphere can carry a story as powerfully as plot.',
+          willRemember: 'The midnight clock and the scent of bonfire smoke and cinnamon.',
+        },
+        favoriteMoments: {
+          favoriteScenes: 'The midnight dinner party hosted by Chandresh where every course shifts the guests’ senses.',
+          favoriteQuotes: '“Secrets have power. And that power diminishes when they are shared, so they are best kept and kept well.”',
+          memorablePassage: 'The description of the Wishing Tree glowing with hundreds of paper slips.',
+          biggestSurprise: 'Discovering how deeply Tsukiko was tied to the previous competition.',
+          plotTwists: 'The revelation that the circus is bound to their lives—and how Bailey becomes its new anchor.',
+          emotionalMoments: 'Poppet and Widget realizing what must be done to save the circus.',
+        },
+        finalThoughts: {
+          wouldRecommend: 'Wholeheartedly—especially to readers who love lush prose and romantic magic.',
+          whoWouldEnjoy: 'Dreamers, night owls, and anyone who wishes they could step into a painting.',
+          wouldReread: 'Every autumn without question.',
+          endingSatisfied: 'Yes—poetic, earned, and lingering like smoke.',
+          verdict: 'A five-star sensory masterpiece that belongs on the velvet shelf forever.',
+        },
+        spoilers: 'The competition has no peaceful victor unless someone steps outside the rules—and Bailey’s choice to bind himself to the bonfire keeps Celia and Marco together beyond time.',
+      },
+    ];
+
+    const SEED_COCKTAILS = [
+      {
+        id: 'cock-1',
+        type: 'book',
+        name: 'The Midnight Tent',
+        bookId: 'book-2',
+        bookTitle: 'The Night Circus',
+        baseSpirit: 'Empress 1908 Indigo Gin',
+        isMocktail: false,
+        flavorProfile: 'Botanical, Sparkling, Vanilla-Spiced & Velvet Violet',
+        glassware: 'Vintage Chilled Coupe',
+        garnish: 'Dried culinary lavender sprig & edible silver leaf',
+        occasion: 'Late-night reading by candlelight',
+        rating: 5,
+        ingredients: [
+          '1.5 oz Empress 1908 Indigo Gin',
+          '0.5 oz Crème de Violette',
+          '0.5 oz fresh lemon juice',
+          '0.25 oz Madagascar vanilla bean syrup',
+          '2 oz chilled Brut Champagne or Prosecco',
+        ],
+        instructions: 'Shake gin, Crème de Violette, lemon juice, and vanilla syrup vigorously over cracked ice until frosted. Double-strain into a chilled vintage coupe and top gently with sparkling wine.',
+        bookConnection: 'Like Le Cirque des Rêves, this drink shifts hue before your eyes—deep twilight violet kissed with vanilla smoke and effervescent starlight.',
+      },
+      {
+        id: 'cock-2',
+        type: 'book',
+        name: 'Hampden Greek Elegy',
+        bookId: 'book-1',
+        bookTitle: 'The Secret History',
+        baseSpirit: 'Single Malt Scotch & Amaro',
+        isMocktail: false,
+        flavorProfile: 'Smoky, Herbal, Bittersweet & Oak-Aged',
+        glassware: 'Heavy Cut-Crystal Rocks Glass',
+        garnish: 'Charred rosemary sprig & expressed blood orange peel',
+        occasion: 'Crisp evening study sessions',
+        rating: 5,
+        ingredients: [
+          '1.75 oz Highland Single Malt Scotch',
+          '0.75 oz Amaro Nonino',
+          '0.5 oz sweet vermouth',
+          '2 dashes Angostura bitters',
+        ],
+        instructions: 'Stir all ingredients with large crystal-clear ice cubes for 30 seconds until silky. Strain over a single hand-carved sphere and flame the orange peel over the surface.',
+        bookConnection: 'Inspired by Julian Morrow’s secluded classics seminars—scholarly, intoxicating, and shadowed by ancient tragedy.',
+      },
+      {
+        id: 'cock-3',
+        type: 'personal',
+        name: 'Lavender Honey Chamomile Fizz (Zero-Proof)',
+        bookId: '',
+        bookTitle: '',
+        baseSpirit: 'Zero-Proof Botanical Infusion',
+        isMocktail: true,
+        flavorProfile: 'Floral, Soothing, Crisp & Honeyed',
+        glassware: 'Fluted Highball Glass',
+        garnish: 'Fresh lavender bloom & lemon wheel',
+        occasion: 'Quiet Sunday afternoon journaling',
+        rating: 5,
+        ingredients: [
+          '3 oz chilled chamomile & culinary lavender tea',
+          '0.75 oz wildflower honey syrup',
+          '0.5 oz fresh Meyer lemon juice',
+          '3 oz chilled sparkling spring water',
+        ],
+        instructions: 'Combine chilled floral tea, honey syrup, and lemon juice in an ice-filled highball. Top with sparkling water and stir gently with a long bar spoon.',
+        bookConnection: 'My signature alcohol-free sanctuary tonic for afternoon reading.',
+      },
+    ];
+
+    const SEED_JOURNAL = [
+      {
+        id: 'jrnl-1',
+        entryType: 'daily',
+        date: '2026-12-09',
+        bookTitle: 'The Secret History',
+        pagesRead: 42,
+        durationMinutes: 65,
+        currentPage: 342,
+        favoriteQuote: '“Beauty is terror. Whatever we call beautiful, we quiver before it.”',
+        thoughts: 'Richard’s desire to belong makes him blind to how deeply Henry orchestrates every movement of the group. The shift in tone after winter break feels electric.',
+        predictions: 'Bunny’s careless remarks are going to push Henry toward an irreversible decision.',
+        emotions: 'Unsettled, captivated, and unable to put the book down.',
+      },
+      {
+        id: 'jrnl-2',
+        entryType: 'monthly',
+        date: '2026-11-30',
+        monthLabel: 'November 2026',
+        booksCompletedCount: 3,
+        favoriteBook: 'The Night Circus',
+        favoriteCharacter: 'Tsukiko',
+        favoriteQuote: '“The finest of pleasures are always the unexpected ones.”',
+        biggestSurprise: 'Re-falling in love with lush, slow-paced atmospheric fiction.',
+        favoriteCocktail: 'The Midnight Tent',
+        thoughts: 'November was all about cozy lavender evenings, candlelight reading sessions, and slow mixology rituals.',
+      },
+    ];
+
+    const STORAGE_KEY = 'velvet_bookmark_standalone_v2';
+
+    const StarRating = ({ value, onChange, size = 16 }) => (
+      <div className="inline-flex items-center gap-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            disabled={!onChange}
+            onClick={() => onChange && onChange(star)}
+            className={`transition-transform ${onChange ? 'hover:scale-110 cursor-pointer' : 'cursor-default'}`}
+          >
+            <Icon
+              name="Star"
+              size={size}
+              fill={star <= value ? '#C4A052' : 'none'}
+              className={star <= value ? 'text-[#C4A052]' : 'text-[#CCBBE0]'}
+            />
+          </button>
+        ))}
+      </div>
+    );
+
+    const compressImageFile = (file, maxDim = 540, quality = 0.82) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } else {
+              resolve(e.target?.result);
+            }
+          };
+          img.onerror = reject;
+          img.src = e.target?.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+    function App() {
+      const [activeTab, setActiveTab] = useState('home');
+      const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+      const [books, setBooks] = useState(SEED_BOOKS);
+      const [reviews, setReviews] = useState(SEED_REVIEWS);
+      const [cocktails, setCocktails] = useState(SEED_COCKTAILS);
+      const [journalEntries, setJournalEntries] = useState(SEED_JOURNAL);
+      const [savedEssays, setSavedEssays] = useState([]);
+      const [toastMsg, setToastMsg] = useState('');
+      const [lastSavedTime, setLastSavedTime] = useState('Saved locally');
+      const [user, setUser] = useState(null);
+      const [showCloudModal, setShowCloudModal] = useState(false);
+      const isRemoteUpdate = useRef(false);
+
+      // Modals
+      const [showBrandingModal, setShowBrandingModal] = useState(false);
+      const [showBookModal, setShowBookModal] = useState(false);
+      const [editingBook, setEditingBook] = useState(null);
+      const [selectedBookDetail, setSelectedBookDetail] = useState(null);
+      const [showBackupModal, setShowBackupModal] = useState(false);
+      const [showInstallModal, setShowInstallModal] = useState(false);
+      const [showGoodreadsModal, setShowGoodreadsModal] = useState(false);
+      const [goodreadsPreview, setGoodreadsPreview] = useState([]);
+      const [goodreadsFileName, setGoodreadsFileName] = useState('');
+
+      // Shelves & Archive state
+      const [selectedShelf, setSelectedShelf] = useState('All');
+      const [shelfSearch, setShelfSearch] = useState('');
+      const [shelfGenreFilter, setShelfGenreFilter] = useState('All');
+
+      // Guided Review state
+      const [reviewBookId, setReviewBookId] = useState('book-1');
+      const [reviewStep, setReviewStep] = useState(0);
+      const [showSpoilers, setShowSpoilers] = useState(false);
+      const [reviewDraft, setReviewDraft] = useState({
+        firstImpressions: { whyChose: '', expectations: '', openingHook: '', writingImpression: '' },
+        readingExperience: { loved: '', disliked: '', pacing: '', characterConnection: '', emotions: '', metExpectations: '' },
+        characterCorner: { favoriteChar: '', leastFavoriteChar: '', mostRelatable: '', bestDevelopment: '', favoriteDynamic: '' },
+        themes: { majorThemes: '', hiddenMeanings: '', importantMessages: '', personalConnections: '', learned: '', willRemember: '' },
+        favoriteMoments: { favoriteScenes: '', favoriteQuotes: '', memorablePassage: '', biggestSurprise: '', plotTwists: '', emotionalMoments: '' },
+        finalThoughts: { wouldRecommend: '', whoWouldEnjoy: '', wouldReread: '', endingSatisfied: '', verdict: '' },
+        spoilers: '',
+        rating: 5,
+      });
+
+      // Cocktail Parlor state
+      const [cocktailFilter, setCocktailFilter] = useState('all');
+      const [showCocktailModal, setShowCocktailModal] = useState(false);
+      const [cocktailMode, setCocktailMode] = useState('book');
+      const [cocktailForm, setCocktailForm] = useState({
+        name: '', bookId: '', baseSpirit: '', isMocktail: false, flavorProfile: '',
+        glassware: 'Vintage Coupe', garnish: '', occasion: '', rating: 5,
+        ingredientsText: '', instructions: '', bookConnection: '',
+      });
+
+      // Journal state
+      const [journalFilter, setJournalFilter] = useState('all');
+      const [journalFormType, setJournalFormType] = useState('daily');
+      const [journalForm, setJournalForm] = useState({
+        date: new Date().toISOString().slice(0, 10),
+        bookTitle: 'The Secret History',
+        pagesRead: 25,
+        durationMinutes: 45,
+        currentPage: 342,
+        favoriteQuote: '',
+        thoughts: '',
+        predictions: '',
+        emotions: '',
+        monthLabel: 'December 2026',
+        booksCompletedCount: 1,
+        favoriteBook: '',
+        favoriteCharacter: '',
+        biggestSurprise: '',
+        favoriteCocktail: '',
+      });
+
+      // Writing Desk state
+      const [deskBookId, setDeskBookId] = useState('book-2');
+      const [essayTitle, setEssayTitle] = useState('');
+      const [essaySubtitle, setEssaySubtitle] = useState('');
+      const [essayBody, setEssayBody] = useState('');
+
+      // Archive state
+      const [archiveQuery, setArchiveQuery] = useState('');
+      const [archiveCategory, setArchiveCategory] = useState('all');
+
+      const notify = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(''), 3400);
+      };
+
+      // Load local cache immediately + listen for Firebase Auth & live cloud sync
+      useEffect(() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.settings) setSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
+            if (Array.isArray(parsed.books)) setBooks(parsed.books);
+            if (Array.isArray(parsed.reviews)) setReviews(parsed.reviews);
+            if (Array.isArray(parsed.cocktails)) setCocktails(parsed.cocktails);
+            if (Array.isArray(parsed.journalEntries)) setJournalEntries(parsed.journalEntries);
+            if (Array.isArray(parsed.savedEssays)) setSavedEssays(parsed.savedEssays);
+          }
+        } catch (err) {
+          console.warn('Could not read saved sanctuary state', err);
+        }
+
+        if (!window.fbConfigured) return;
+
+        let unsubscribeDoc = null;
+        const unsubscribeAuth = window.fbAuth.onAuthStateChanged((currentUser) => {
+          setUser(currentUser);
+          if (unsubscribeDoc) {
+            unsubscribeDoc();
+            unsubscribeDoc = null;
+          }
+
+          if (currentUser) {
+            const docRef = window.fbDb
+              .collection('users')
+              .doc(currentUser.uid)
+              .collection('sanctuary')
+              .doc('data');
+
+            unsubscribeDoc = docRef.onSnapshot((snap) => {
+              if (snap.exists) {
+                isRemoteUpdate.current = true;
+                const data = snap.data();
+                if (data.settings) setSettings({ ...DEFAULT_SETTINGS, ...data.settings });
+                if (Array.isArray(data.books)) setBooks(data.books);
+                if (Array.isArray(data.reviews)) setReviews(data.reviews);
+                if (Array.isArray(data.cocktails)) setCocktails(data.cocktails);
+                if (Array.isArray(data.journalEntries)) setJournalEntries(data.journalEntries);
+                if (Array.isArray(data.savedEssays)) setSavedEssays(data.savedEssays);
+                setLastSavedTime('Synced with Cloud');
+              }
+            }, (err) => {
+              console.warn('Firestore snapshot error:', err);
+            });
+          }
+        });
+
+        return () => {
+          unsubscribeAuth();
+          if (unsubscribeDoc) unsubscribeDoc();
+        };
+      }, []);
+
+      // Autosave to localStorage + sync to Firestore when signed in
+      useEffect(() => {
+        const payload = { settings, books, reviews, cocktails, journalEntries, savedEssays };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn('Local storage quota exceeded', err);
+        }
+
+        if (isRemoteUpdate.current) {
+          isRemoteUpdate.current = false;
+          return;
+        }
+
+        if (window.fbConfigured && user) {
+          setLastSavedTime('Syncing...');
+          window.fbDb
+            .collection('users')
+            .doc(user.uid)
+            .collection('sanctuary')
+            .doc('data')
+            .set({ ...payload, updatedAt: new Date().toISOString() }, { merge: true })
+            .then(() => {
+              const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              setLastSavedTime(`Cloud Synced ${now}`);
+            })
+            .catch((err) => {
+              console.error('Cloud sync failed:', err);
+              setLastSavedTime('Saved locally (Offline)');
+            });
+        } else {
+          const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          setLastSavedTime(`Autosaved ${now}`);
+        }
+      }, [settings, books, reviews, cocktails, journalEntries, savedEssays, user]);
+
+      const handleCloudSignIn = async () => {
+        if (!window.fbConfigured) {
+          setShowCloudModal(true);
+          return;
+        }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await window.fbAuth.signInWithPopup(provider);
+          notify('Connected to your private cloud sanctuary!');
+        } catch (err) {
+          notify('Sign-in failed: ' + err.message);
+        }
+      };
+
+      const handleCloudSignOut = async () => {
+        if (!window.fbConfigured) return;
+        await window.fbAuth.signOut();
+        notify('Signed out of cloud sync.');
+      };
+
+      const persistBooks = (next) => setBooks(next);
+      const persistReviews = (next) => setReviews(next);
+      const persistCocktails = (next) => setCocktails(next);
+      const persistJournal = (next) => setJournalEntries(next);
+      const persistEssays = (next) => setSavedEssays(next);
+
+      const exportJsonBackup = () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          settings, books, reviews, cocktails, journalEntries, savedEssays,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `velvet-bookmark-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        notify('Sanctuary backup (.JSON) downloaded—transfer to any device anytime.');
+      };
+
+      const handleImportJsonBackup = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target?.result);
+            if (parsed.settings) setSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
+            if (Array.isArray(parsed.books)) setBooks(parsed.books);
+            if (Array.isArray(parsed.reviews)) setReviews(parsed.reviews);
+            if (Array.isArray(parsed.cocktails)) setCocktails(parsed.cocktails);
+            if (Array.isArray(parsed.journalEntries)) setJournalEntries(parsed.journalEntries);
+            if (Array.isArray(parsed.savedEssays)) setSavedEssays(parsed.savedEssays);
+            setShowBackupModal(false);
+            notify('Your entire library, journal, and cocktail recipes have been restored.');
+          } catch {
+            notify('Invalid backup file. Please choose a valid Velvet Bookmark JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      // Goodreads CSV Parser (handles quoted commas, newlines, ratings, shelves, dates, reviews)
+      const parseCSVRows = (text) => {
+        const rows = [];
+        let row = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (ch === '"' && inQuotes && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            row.push(cur);
+            cur = '';
+          } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cur);
+            if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        row.push(cur);
+        if (row.some((cell) => cell.trim() !== '')) rows.push(row);
+        return rows;
+      };
+
+      const mapGoodreadsShelf = (shelfRaw) => {
+        const s = (shelfRaw || '').toLowerCase().trim();
+        if (s === 'read') return 'Completed Reads';
+        if (s === 'currently-reading') return 'Currently Reading';
+        if (s === 'to-read') return 'To Be Read';
+        if (s.includes('fav')) return 'Favorite Books';
+        if (s.includes('reread')) return 'Reread Collection';
+        if (s.includes('dnf') || s.includes('abandon')) return 'Abandoned Reads';
+        return 'To Be Read';
+      };
+
+      const handleGoodreadsFileUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setGoodreadsFileName(file.name);
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const text = String(ev.target?.result || '');
+            const rows = parseCSVRows(text);
+            if (rows.length < 2) {
+              notify('That CSV file appears to be empty.');
+              return;
+            }
+            const headers = rows[0].map((h) => h.trim().toLowerCase());
+            const idx = (name) => headers.indexOf(name.toLowerCase());
+
+            const iTitle = idx('Title');
+            const iAuthor = idx('Author');
+            const iMyRating = idx('My Rating');
+            const iPages = idx('Number of Pages');
+            const iYear = idx('Original Publication Year') !== -1 ? idx('Original Publication Year') : idx('Year Published');
+            const iExclusive = idx('Exclusive Shelf');
+            const iShelves = idx('Bookshelves');
+            const iDateRead = idx('Date Read');
+            const iDateAdded = idx('Date Added');
+            const iBinding = idx('Binding');
+            const iReview = idx('My Review');
+            const iPrivateNotes = idx('Private Notes');
+
+            if (iTitle === -1) {
+              notify('Could not find a "Title" column. Please upload a Goodreads export CSV.');
+              return;
+            }
+
+            const existingKeys = new Set(
+              books.map((b) => `${(b.title || '').toLowerCase().trim()}|${(b.author || '').toLowerCase().trim()}`)
+            );
+
+            const parsedBooks = [];
+            for (let r = 1; r < rows.length; r++) {
+              const cols = rows[r];
+              const rawTitle = (cols[iTitle] || '').trim();
+              if (!rawTitle) continue;
+              const author = iAuthor !== -1 ? (cols[iAuthor] || '').trim() : 'Unknown Author';
+              const key = `${rawTitle.toLowerCase()}|${author.toLowerCase()}`;
+              const shelf = mapGoodreadsShelf(iExclusive !== -1 ? cols[iExclusive] : '');
+              const extraShelves = iShelves !== -1 ? (cols[iShelves] || '').toLowerCase() : '';
+              const pages = iPages !== -1 ? parseInt(cols[iPages], 10) || 320 : 320;
+              const rating = iMyRating !== -1 ? parseInt(cols[iMyRating], 10) || 0 : 0;
+              const dateRead = iDateRead !== -1 ? (cols[iDateRead] || '').replace(/\//g, '-') : '';
+              const dateAdded = iDateAdded !== -1 ? (cols[iDateAdded] || '').replace(/\//g, '-') : '';
+              const reviewNote = iReview !== -1 ? (cols[iReview] || '').replace(/<[^>]+>/g, '').trim() : '';
+              const privateNote = iPrivateNotes !== -1 ? (cols[iPrivateNotes] || '').trim() : '';
+              const combinedNotes = [privateNote, reviewNote].filter(Boolean).join('\n\n');
+              const palettePick = PURPLE_PALETTE[(r - 1) % PURPLE_PALETTE.length];
+
+              parsedBooks.push({
+                id: `gr-${Date.now()}-${r}`,
+                title: rawTitle,
+                author,
+                genre: extraShelves ? extraShelves.split(',')[0].trim() : 'Literary Fiction',
+                pubYear: iYear !== -1 && cols[iYear] ? cols[iYear].trim() : '',
+                pageCount: pages,
+                currentPage: shelf === 'Completed Reads' ? pages : 0,
+                format: (iBinding !== -1 && cols[iBinding]) ? cols[iBinding].trim() : 'Hardcover',
+                shelf,
+                isFavorite: rating === 5 || extraShelves.includes('fav'),
+                rating,
+                spineColor: palettePick.hex,
+                bindingStyle: r % 2 === 0 ? 'linen' : 'leather',
+                foilColor: r % 3 === 0 ? 'gold' : r % 3 === 1 ? 'silver' : 'rose',
+                coverUrl: '',
+                dateStarted: dateAdded,
+                dateFinished: dateRead,
+                notes: combinedNotes,
+                isDuplicate: existingKeys.has(key),
+              });
+            }
+            setGoodreadsPreview(parsedBooks);
+          } catch (err) {
+            console.error(err);
+            notify('Could not parse CSV file. Make sure it is a valid Goodreads library export.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      const confirmGoodreadsImport = () => {
+        const toAdd = goodreadsPreview
+          .filter((b) => !b.isDuplicate)
+          .map(({ isDuplicate, ...clean }) => clean);
+        if (toAdd.length === 0) {
+          notify('No new books to import (all entries are already on your shelves).');
+          return;
+        }
+        persistBooks([...toAdd, ...books]);
+        setGoodreadsPreview([]);
+        setGoodreadsFileName('');
+        setShowGoodreadsModal(false);
+        setActiveTab('shelves');
+        notify(`Imported ${toAdd.length} volume${toAdd.length === 1 ? '' : 's'} from your Goodreads reading list!`);
+      };
+
+      // Load review draft when book changes
+      useEffect(() => {
+        const existing = reviews.find((r) => r.bookId === reviewBookId);
+        const book = books.find((b) => b.id === reviewBookId);
+        if (existing) {
+          setReviewDraft({
+            firstImpressions: { whyChose: '', expectations: '', openingHook: '', writingImpression: '', ...existing.firstImpressions },
+            readingExperience: { loved: '', disliked: '', pacing: '', characterConnection: '', emotions: '', metExpectations: '', ...existing.readingExperience },
+            characterCorner: { favoriteChar: '', leastFavoriteChar: '', mostRelatable: '', bestDevelopment: '', favoriteDynamic: '', ...existing.characterCorner },
+            themes: { majorThemes: '', hiddenMeanings: '', importantMessages: '', personalConnections: '', learned: '', willRemember: '', ...existing.themes },
+            favoriteMoments: { favoriteScenes: '', favoriteQuotes: '', memorablePassage: '', biggestSurprise: '', plotTwists: '', emotionalMoments: '', ...existing.favoriteMoments },
+            finalThoughts: { wouldRecommend: '', whoWouldEnjoy: '', wouldReread: '', endingSatisfied: '', verdict: '', ...existing.finalThoughts },
+            spoilers: existing.spoilers || '',
+            rating: existing.rating || book?.rating || 5,
+          });
+        } else {
+          setReviewDraft({
+            firstImpressions: { whyChose: '', expectations: '', openingHook: '', writingImpression: '' },
+            readingExperience: { loved: '', disliked: '', pacing: '', characterConnection: '', emotions: '', metExpectations: '' },
+            characterCorner: { favoriteChar: '', leastFavoriteChar: '', mostRelatable: '', bestDevelopment: '', favoriteDynamic: '' },
+            themes: { majorThemes: '', hiddenMeanings: '', importantMessages: '', personalConnections: '', learned: '', willRemember: '' },
+            favoriteMoments: { favoriteScenes: '', favoriteQuotes: '', memorablePassage: '', biggestSurprise: '', plotTwists: '', emotionalMoments: '' },
+            finalThoughts: { wouldRecommend: '', whoWouldEnjoy: '', wouldReread: '', endingSatisfied: '', verdict: '' },
+            spoilers: '',
+            rating: book?.rating || 5,
+          });
+        }
+      }, [reviewBookId, reviews, books]);
+
+      const stats = useMemo(() => {
+        const completed = books.filter((b) => b.shelf === 'Completed Reads' || b.shelf === 'Reread Collection');
+        const currentRead = books.find((b) => b.shelf === 'Currently Reading') || books[0];
+        const totalPages = books.reduce((sum, b) => {
+          if (b.shelf === 'Completed Reads' || b.shelf === 'Reread Collection') return sum + (Number(b.pageCount) || 0);
+          return sum + (Number(b.currentPage) || 0);
+        }, 0);
+        const totalMinutes = journalEntries.reduce((sum, j) => sum + (Number(j.durationMinutes) || 0), 0);
+        const ratedBooks = books.filter((b) => Number(b.rating) > 0);
+        const avgRating = ratedBooks.length
+          ? (ratedBooks.reduce((sum, b) => sum + Number(b.rating), 0) / ratedBooks.length).toFixed(1)
+          : '5.0';
+
+        const genreMap = {};
+        books.forEach((b) => {
+          const g = (b.genre || 'Literary Fiction').split('&')[0].trim();
+          genreMap[g] = (genreMap[g] || 0) + 1;
+        });
+        const favoriteGenres = Object.entries(genreMap).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+        const authorMap = {};
+        books.forEach((b) => {
+          if (b.author) authorMap[b.author] = (authorMap[b.author] || 0) + 1;
+        });
+        const topAuthors = Object.entries(authorMap).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+        const monthlyActivity = [
+          { month: 'Jul', books: 2, pages: 640 },
+          { month: 'Aug', books: 1, pages: 487 },
+          { month: 'Sep', books: 2, pages: 710 },
+          { month: 'Oct', books: 2, pages: 812 },
+          { month: 'Nov', books: 3, pages: 920 },
+          { month: 'Dec', books: completed.length, pages: totalPages },
+        ];
+
+        return {
+          completedCount: completed.length,
+          currentRead,
+          totalPages,
+          totalHours: Math.max(12, Math.round(totalMinutes / 60) + 28),
+          avgRating,
+          favoriteGenres,
+          topAuthors,
+          monthlyActivity,
+        };
+      }, [books, journalEntries]);
+
+      const openAddBook = () => {
+        setEditingBook({
+          id: `book-${Date.now()}`,
+          title: '', author: '', genre: 'Literary Fiction', pubYear: '2026',
+          pageCount: 320, currentPage: 0, format: 'Hardcover', shelf: 'To Be Read',
+          isFavorite: false, rating: 0, spineColor: PURPLE_PALETTE[0].hex,
+          bindingStyle: 'leather', foilColor: 'gold', coverUrl: '',
+          dateStarted: '', dateFinished: '', notes: '',
+        });
+        setShowBookModal(true);
+      };
+
+      const saveBookRecord = (e) => {
+        e.preventDefault();
+        if (!editingBook.title.trim()) return;
+        const exists = books.some((b) => b.id === editingBook.id);
+        const updated = exists
+          ? books.map((b) => (b.id === editingBook.id ? editingBook : b))
+          : [editingBook, ...books];
+        persistBooks(updated);
+        setShowBookModal(false);
+        notify(exists ? 'Volume updated on your lavender shelves.' : 'New volume added to your library.');
+      };
+
+      const deleteBookRecord = (id) => {
+        persistBooks(books.filter((b) => b.id !== id));
+        setSelectedBookDetail(null);
+        notify('Volume removed from your shelves.');
+      };
+
+      const updateReadingProgress = (bookId, newPage) => {
+        const updated = books.map((b) => {
+          if (b.id !== bookId) return b;
+          const clamped = Math.max(0, Math.min(Number(b.pageCount) || 9999, Number(newPage) || 0));
+          const finished = clamped >= (Number(b.pageCount) || 1) && Number(b.pageCount) > 0;
+          return {
+            ...b,
+            currentPage: clamped,
+            shelf: finished ? 'Completed Reads' : b.shelf,
+            dateFinished: finished && !b.dateFinished ? new Date().toISOString().slice(0, 10) : b.dateFinished,
+          };
+        });
+        persistBooks(updated);
+        notify('Reading progress updated.');
+      };
+
+      const saveGuidedReview = () => {
+        const book = books.find((b) => b.id === reviewBookId);
+        if (!book) return;
+        const record = {
+          id: `rev-${reviewBookId}`,
+          bookId: reviewBookId,
+          bookTitle: book.title,
+          author: book.author,
+          updatedAt: new Date().toISOString().slice(0, 10),
+          ...reviewDraft,
+        };
+        const exists = reviews.some((r) => r.bookId === reviewBookId);
+        const updated = exists
+          ? reviews.map((r) => (r.bookId === reviewBookId ? record : r))
+          : [record, ...reviews];
+        persistReviews(updated);
+        persistBooks(books.map((b) => (b.id === reviewBookId ? { ...b, rating: reviewDraft.rating } : b)));
+        notify(`Review for "${book.title}" saved to your archive.`);
+      };
+
+      const saveCocktailRecipe = (e) => {
+        e.preventDefault();
+        if (!cocktailForm.name.trim()) return;
+        const linkedBook = books.find((b) => b.id === cocktailForm.bookId);
+        const newDrink = {
+          id: `cock-${Date.now()}`,
+          type: cocktailMode,
+          name: cocktailForm.name,
+          bookId: cocktailMode === 'book' ? cocktailForm.bookId : '',
+          bookTitle: cocktailMode === 'book' && linkedBook ? linkedBook.title : '',
+          baseSpirit: cocktailForm.baseSpirit || (cocktailForm.isMocktail ? 'Zero-Proof Botanical' : 'Artisanal Spirit'),
+          isMocktail: cocktailForm.isMocktail,
+          flavorProfile: cocktailForm.flavorProfile || 'Balanced, Aromatic & Smooth',
+          glassware: cocktailForm.glassware || 'Coupe Glass',
+          garnish: cocktailForm.garnish || 'Lavender sprig & citrus twist',
+          occasion: cocktailForm.occasion || 'Evening reading hour',
+          rating: Number(cocktailForm.rating) || 5,
+          ingredients: cocktailForm.ingredientsText.split('\n').map((l) => l.trim()).filter(Boolean),
+          instructions: cocktailForm.instructions || 'Stir gently over ice and strain into chilled glassware.',
+          bookConnection: cocktailForm.bookConnection,
+        };
+        persistCocktails([newDrink, ...cocktails]);
+        setShowCocktailModal(false);
+        setCocktailForm({
+          name: '', bookId: '', baseSpirit: '', isMocktail: false, flavorProfile: '',
+          glassware: 'Vintage Coupe', garnish: '', occasion: '', rating: 5,
+          ingredientsText: '', instructions: '', bookConnection: '',
+        });
+        notify(`"${newDrink.name}" added to your Mixology Ledger.`);
+      };
+
+      const saveJournalEntry = (e) => {
+        e.preventDefault();
+        const entry = {
+          id: `jrnl-${Date.now()}`,
+          entryType: journalFormType,
+          ...journalForm,
+        };
+        persistJournal([entry, ...journalEntries]);
+        if (journalFormType === 'daily' && journalForm.bookTitle) {
+          const matched = books.find((b) => b.title.toLowerCase() === journalForm.bookTitle.toLowerCase());
+          if (matched && Number(journalForm.currentPage) > 0) {
+            updateReadingProgress(matched.id, Number(journalForm.currentPage));
+          }
+        }
+        setJournalForm((prev) => ({ ...prev, favoriteQuote: '', thoughts: '', predictions: '', emotions: '' }));
+        notify('Journal entry inscribed in your private ledger.');
+      };
+
+      const composeEssayFromReflections = () => {
+        const book = books.find((b) => b.id === deskBookId) || books[0];
+        if (!book) return;
+        const rev = reviews.find((r) => r.bookId === book.id);
+        const drink = cocktails.find((c) => c.bookId === book.id);
+
+        setEssayTitle(`Reflections on ${book.title}`);
+        setEssaySubtitle(`An Intimate Reading Essay on ${book.author}’s ${book.genre}`);
+
+        const paragraphs = [];
+        if (rev?.firstImpressions?.whyChose || rev?.firstImpressions?.writingImpression) {
+          paragraphs.push(
+            `When I first opened ${book.title} by ${book.author}, ${
+              rev.firstImpressions.whyChose
+                ? rev.firstImpressions.whyChose.charAt(0).toLowerCase() + rev.firstImpressions.whyChose.slice(1)
+                : 'I was immediately drawn into its quiet world.'
+            } ${rev.firstImpressions.writingImpression || ''}`.trim()
+          );
+        } else if (book.notes) {
+          paragraphs.push(`Sitting down with ${book.title} by ${book.author} felt like stepping into a private sanctuary. ${book.notes}`);
+        } else {
+          paragraphs.push(`Every volume leaves a distinct imprint on the shelves of a personal library, and ${book.title} by ${book.author} commands a quiet reverence from its very first pages.`);
+        }
+
+        if (rev?.readingExperience?.loved || rev?.readingExperience?.emotions) {
+          paragraphs.push(
+            `What lingered with me most throughout the reading experience was ${
+              rev.readingExperience.loved
+                ? rev.readingExperience.loved.charAt(0).toLowerCase() + rev.readingExperience.loved.slice(1)
+                : 'the emotional resonance of the prose.'
+            } ${rev.readingExperience.emotions ? `The story evoked a deep sense of ${rev.readingExperience.emotions.toLowerCase()}.` : ''}`.trim()
+          );
+        }
+
+        if (rev?.characterCorner?.favoriteChar || rev?.characterCorner?.favoriteDynamic) {
+          paragraphs.push(
+            `At the heart of the narrative stands ${rev.characterCorner.favoriteChar || 'an unforgettable cast'}. ${
+              rev.characterCorner.favoriteDynamic ? `I was particularly captivated by ${rev.characterCorner.favoriteDynamic.charAt(0).toLowerCase() + rev.characterCorner.favoriteDynamic.slice(1)}` : ''
+            }`.trim()
+          );
+        }
+
+        if (rev?.favoriteMoments?.favoriteQuotes) {
+          paragraphs.push(`One passage in particular deserves to be pressed between the pages of this journal:\n\n> ${rev.favoriteMoments.favoriteQuotes}`);
+        }
+
+        if (drink) {
+          paragraphs.push(
+            `### The Parlor Pairing: ${drink.name}\nTo accompany ${book.title}, I crafted "${drink.name}"—a ${drink.flavorProfile.toLowerCase()} libation served in a ${drink.glassware.toLowerCase()}. ${drink.bookConnection}`
+          );
+        }
+
+        if (rev?.finalThoughts?.verdict || rev?.finalThoughts?.wouldRecommend) {
+          paragraphs.push(
+            `${rev.finalThoughts.verdict || ''} ${rev.finalThoughts.wouldRecommend ? `Would I recommend it? ${rev.finalThoughts.wouldRecommend}` : ''}`.trim()
+          );
+        }
+
+        setEssayBody(paragraphs.join('\n\n'));
+        notify('Editorial draft woven from your personal reflections & cocktail pairing.');
+      };
+
+      const saveCurrentEssay = () => {
+        if (!essayTitle.trim() || !essayBody.trim()) return;
+        const book = books.find((b) => b.id === deskBookId);
+        const newEssay = {
+          id: `essay-${Date.now()}`,
+          title: essayTitle,
+          subtitle: essaySubtitle,
+          bookTitle: book?.title || '',
+          body: essayBody,
+          savedAt: new Date().toISOString().slice(0, 10),
+        };
+        persistEssays([newEssay, ...savedEssays]);
+        notify('Editorial essay preserved in your Literary Archive.');
+      };
+
+      const exportEssayMarkdown = () => {
+        const md = `# ${essayTitle || 'Literary Reflection'}\n*${essaySubtitle || ''}*\n\n${essayBody}`;
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${(essayTitle || 'book-reflection').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        notify('Essay exported as Markdown (.md).');
+      };
+
+      const NAV_ITEMS = [
+        { id: 'home', label: 'Home Library', icon: 'Library' },
+        { id: 'shelves', label: 'Bookshelves', icon: 'BookOpen' },
+        { id: 'reading-room', label: 'Reading Room', icon: 'Feather' },
+        { id: 'cocktails', label: 'Cocktail Parlor', icon: 'Wine' },
+        { id: 'journal', label: 'Reading Journal', icon: 'NotebookPen' },
+        { id: 'writing-desk', label: 'Writing Desk', icon: 'FileText' },
+        { id: 'archive', label: 'Literary Archive', icon: 'Archive' },
+        { id: 'recap', label: 'Yearly Recap', icon: 'BarChart3' },
+      ];
+
+      const REVIEW_STEPS = [
+        { key: 'firstImpressions', title: 'I. First Impressions', subtitle: 'The allure that drew you to open the cover' },
+        { key: 'readingExperience', title: 'II. Reading Experience', subtitle: 'Pacing, atmosphere, and emotional resonance' },
+        { key: 'characterCorner', title: 'III. Character Corner', subtitle: 'Souls, loyalties, and unforgettable dynamics' },
+        { key: 'themes', title: 'IV. Themes & Interpretations', subtitle: 'Hidden truths and echoes left behind' },
+        { key: 'favoriteMoments', title: 'V. Favorite Moments & Quotes', subtitle: 'Passages worth underlining in violet ink' },
+        { key: 'finalThoughts', title: 'VI. Final Verdict & Spoilers', subtitle: 'Your closing judgment and spoiler vault' },
+      ];
+
+      const filteredShelfBooks = books.filter((b) => {
+        const matchesShelf =
+          selectedShelf === 'All'
+            ? true
+            : selectedShelf === 'Favorite Books'
+            ? b.isFavorite
+            : b.shelf === selectedShelf;
+        const matchesGenre = shelfGenreFilter === 'All' || b.genre === shelfGenreFilter;
+        const q = shelfSearch.toLowerCase();
+        const matchesSearch =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          (b.notes || '').toLowerCase().includes(q);
+        return matchesShelf && matchesGenre && matchesSearch;
+      });
+
+      const allGenres = ['All', ...Array.from(new Set(books.map((b) => b.genre).filter(Boolean)))];
+
+      const renderBookCoverVisual = (book, compact = false) => {
+        const foilClass = book.foilColor === 'silver' ? 'foil-silver' : book.foilColor === 'rose' ? 'foil-rose' : 'foil-gold';
+        const textureClass = book.bindingStyle === 'linen' ? 'texture-linen' : 'texture-leather';
+
+        if (book.coverUrl) {
+          return (
+            <div className={`book-cover-3d overflow-hidden bg-[#321C47] ${compact ? 'w-24 h-36' : 'w-28 h-42'} shrink-0 relative`}>
+              <img src={book.coverUrl} alt={book.title} className="w-full h-full object-cover" />
+              <div className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/45 via-white/15 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-white/20 rounded-[inherit] pointer-events-none" />
+            </div>
+          );
+        }
+
+        return (
+          <div
+            style={{ backgroundColor: book.spineColor || '#583A7E' }}
+            className={`book-cover-3d ${textureClass} ${compact ? 'w-24 h-36 p-2.5' : 'w-28 h-42 p-3'} shrink-0 flex flex-col justify-between text-center select-none relative overflow-hidden`}
+          >
+            <div className="absolute inset-y-0 left-2 w-[1.5px] bg-black/30 shadow-[1px_0_0_rgba(255,255,255,0.16)]" />
+            <div className="border border-[#E6C77A]/45 h-full w-full rounded-[3px] p-1.5 flex flex-col justify-between relative">
+              <span className="text-[7px] uppercase tracking-[0.2em] text-[#E6C77A]/85">✦ Ex Libris ✦</span>
+              <div className="my-auto px-0.5">
+                <p className={`font-cursive text-[17px] leading-[1.08] line-clamp-3 ${foilClass}`}>
+                  {book.title}
+                </p>
+                <div className="w-6 h-[1px] bg-[#E6C77A]/50 mx-auto my-1" />
+                <p className="text-[8px] font-serif-display italic text-[#F3E9FF]/90 line-clamp-1">
+                  {book.author}
+                </p>
+              </div>
+              <span className="text-[7px] text-[#E6C77A]/75 tracking-widest">❦</span>
+            </div>
+          </div>
+        );
+      };
+
+      const renderHomeLibrary = () => {
+        const current = stats.currentRead;
+        const progressPct = current && current.pageCount
+          ? Math.min(100, Math.round(((current.currentPage || 0) / current.pageCount) * 100))
+          : 0;
+        const goalPct = Math.min(100, Math.round((stats.completedCount / (settings.yearlyGoal || 24)) * 100));
+        const latestCocktail = cocktails[0];
+        const recentEntries = journalEntries.slice(0, 2);
+
+        return (
+          <div className="space-y-8">
+            {/* Hero Masthead Banner */}
+            <section className="paper-card gold-border rounded-2xl p-6 md:p-10 relative overflow-hidden">
+              <div className="absolute top-3 left-4 text-[#C4A052]/45 text-xl select-none">❦</div>
+              <div className="absolute top-3 right-4 text-[#C4A052]/45 text-xl select-none">❦</div>
+              <div className="max-w-3xl mx-auto text-center space-y-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#EDE3F9] border border-[#D4BEEB] text-xs tracking-[0.2em] uppercase text-[#5E417E]">
+                  <Icon name="Sparkles" size={13} className="text-[#C4A052]" />
+                  <span>Private Lavender Sanctuary · {settings.ownerInitials}</span>
+                </div>
+                <h1 className="font-cursive text-5xl md:text-6xl text-[#321C47] leading-tight py-1">
+                  {settings.nookName}
+                </h1>
+                <p className="font-serif-display italic text-lg md:text-xl text-[#6A4C8C]">
+                  {settings.subtitle}
+                </p>
+                <div className="w-28 h-[1px] bg-gradient-to-r from-transparent via-[#C4A052] to-transparent mx-auto" />
+                <p className="text-sm md:text-base text-[#492E66]/90 leading-relaxed max-w-2xl mx-auto italic">
+                  “{settings.welcomeMessage}”
+                </p>
+
+                {/* Quick-Access Quill Bar */}
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    onClick={() => setActiveTab('journal')}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs tracking-wider uppercase hover:bg-[#361E52] transition shadow-sm"
+                  >
+                    <Icon name="NotebookPen" size={14} className="text-[#E6C77A]" /> New Journal Entry
+                  </button>
+                  <button
+                    onClick={openAddBook}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#734F9E] text-[#FAF5FF] text-xs tracking-wider uppercase hover:bg-[#5D3C85] transition shadow-sm"
+                  >
+                    <Icon name="BookPlus" size={14} className="text-[#E6C77A]" /> Add a Book
+                  </button>
+                  <button
+                    onClick={() => setShowGoodreadsModal(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F3E9FF] border border-[#C8B2E3] text-[#492E66] text-xs tracking-wider uppercase hover:border-[#8B68B5] transition"
+                  >
+                    <Icon name="Upload" size={14} className="text-[#734F9E]" /> Import Goodreads CSV
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('reading-room')}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FCF9FF] border border-[#C4A052] text-[#321C47] text-xs tracking-wider uppercase hover:bg-[#F2E9FC] transition"
+                  >
+                    <Icon name="Feather" size={14} className="text-[#C4A052]" /> Guided Book Review
+                  </button>
+                  <button
+                    onClick={() => {
+                      setCocktailMode('book');
+                      setShowCocktailModal(true);
+                    }}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FCF9FF] border border-[#C8B2E3] text-[#492E66] text-xs tracking-wider uppercase hover:bg-[#F2E9FC] transition"
+                  >
+                    <Icon name="Wine" size={14} className="text-[#8B68B5]" /> Create Cocktail
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('recap')}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FCF9FF] border border-[#C8B2E3] text-[#492E66] text-xs tracking-wider uppercase hover:bg-[#F2E9FC] transition"
+                  >
+                    <Icon name="BarChart3" size={14} className="text-[#734F9E]" /> Reading Statistics
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Visual Lavender-Plum Bookshelf */}
+            <section className="paper-card rounded-2xl p-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">The Violet Stacks</span>
+                  <h2 className="font-cursive text-3xl md:text-4xl text-[#321C47]">Your Personal Bookshelf</h2>
+                </div>
+                <button
+                  onClick={() => setActiveTab('shelves')}
+                  className="text-xs uppercase tracking-widest text-[#5E417E] hover:text-[#321C47] inline-flex items-center gap-1"
+                >
+                  Browse All {books.length} Volumes <Icon name="ChevronRight" size={14} />
+                </button>
+              </div>
+
+              <div className="pt-8 px-4 md:px-8 pb-0 bg-gradient-to-b from-[#EFE6FA] to-[#E2D3F4] rounded-t-xl border-x border-t border-[#D2BFE8]">
+                <div className="flex items-end gap-2.5 md:gap-4 overflow-x-auto pb-0 pt-6 min-h-[235px]">
+                  {books.map((book, idx) => {
+                    const heightClass = idx % 3 === 0 ? 'h-52' : idx % 3 === 1 ? 'h-48' : 'h-56';
+                    const widthClass = (book.pageCount || 300) > 450 ? 'w-14 md:w-16' : 'w-12 md:w-14';
+                    const foilClass = book.foilColor === 'silver' ? 'foil-silver' : book.foilColor === 'rose' ? 'foil-rose' : 'foil-gold';
+                    const textureClass = book.bindingStyle === 'linen' ? 'texture-linen' : 'texture-leather';
+
+                    return (
+                      <button
+                        key={book.id}
+                        onClick={() => setSelectedBookDetail(book)}
+                        title={`${book.title} — ${book.author}`}
+                        style={{ backgroundColor: book.spineColor || '#583A7E' }}
+                        className={`book-spine-3d ${textureClass} ${heightClass} ${widthClass} shrink-0 flex flex-col justify-between items-center py-3 px-1 text-center group cursor-pointer relative`}
+                      >
+                        <div className="w-[82%] h-[2px] bg-[#F3E9FF]/50 rounded-full -mt-2 mb-1" />
+                        <div className="w-full space-y-1">
+                          <div className="w-full h-[2px] bg-[#E6C77A]/60 shadow-sm" />
+                          <div className="w-full h-[1px] bg-[#E6C77A]/35" />
+                        </div>
+
+                        <div className="flex-1 flex items-center justify-center overflow-hidden my-1 w-full">
+                          <span
+                            style={{ writingMode: 'vertical-rl' }}
+                            className={`rotate-180 font-cursive text-[17px] md:text-[19px] leading-none tracking-wide line-clamp-1 px-0.5 ${foilClass}`}
+                          >
+                            {book.title}
+                          </span>
+                        </div>
+
+                        <div className="w-full space-y-1 flex flex-col items-center">
+                          <span className="text-[9px] text-[#E6C77A]/85">❦</span>
+                          <div className="w-full h-[1px] bg-[#E6C77A]/35" />
+                          <div className="w-full h-[2px] bg-[#E6C77A]/60 shadow-sm" />
+                        </div>
+
+                        {book.shelf === 'Currently Reading' && (
+                          <div className="w-2.5 h-4 bg-[#D8B4F8] rounded-b-sm -mb-4 shadow-md border-x border-[#E6C77A]/50" />
+                        )}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    onClick={openAddBook}
+                    className="h-44 w-12 shrink-0 rounded-t-md border-2 border-dashed border-[#9D7EC4] bg-[#F7F1FD]/80 hover:bg-[#F7F1FD] flex flex-col items-center justify-center gap-2 text-[#5E417E] transition"
+                    title="Shelve a New Book"
+                  >
+                    <Icon name="Plus" size={18} />
+                    <span style={{ writingMode: 'vertical-rl' }} className="rotate-180 text-[10px] uppercase tracking-widest">
+                      Shelve
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div className="lavender-shelf-wood h-6 rounded-b-xl relative flex items-center justify-center">
+                <div className="px-4 py-0.5 bg-[#2A153D] border border-[#C4A052]/60 rounded text-[9px] uppercase tracking-[0.25em] text-[#E6C77A]">
+                  Private Lavender Collection
+                </div>
+              </div>
+            </section>
+
+            {/* Current Read, Reading Goal & Latest Cocktail */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="paper-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#734F9E] font-semibold">Currently Reading</span>
+                    <Icon name="BookOpen" size={16} className="text-[#C4A052]" />
+                  </div>
+                  {current ? (
+                    <div className="flex gap-4 items-start">
+                      {renderBookCoverVisual(current, true)}
+                      <div className="space-y-1.5 flex-1">
+                        <h3 className="font-cursive text-3xl text-[#321C47] leading-tight">{current.title}</h3>
+                        <p className="text-xs italic text-[#7C609C]">by {current.author}</p>
+                        <p className="text-xs text-[#492E66]/85 line-clamp-2 pt-1">{current.notes}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm italic text-[#7C609C]">No active book selected yet.</p>
+                  )}
+                </div>
+
+                {current && (
+                  <div className="mt-5 pt-4 border-t border-[#DECFF0] space-y-2">
+                    <div className="flex justify-between text-xs text-[#5E417E]">
+                      <span>Page {current.currentPage || 0} of {current.pageCount}</span>
+                      <span className="font-semibold">{progressPct}% Complete</span>
+                    </div>
+                    <div className="w-full h-2.5 bg-[#E7DAF5] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#583A7E] via-[#8B68B5] to-[#C4A052] transition-all duration-500"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <button
+                        onClick={() => updateReadingProgress(current.id, (Number(current.currentPage) || 0) + 15)}
+                        className="text-[11px] uppercase tracking-wider text-[#583A7E] hover:underline font-medium"
+                      >
+                        + Log 15 Pages
+                      </button>
+                      <button
+                        onClick={() => {
+                          setReviewBookId(current.id);
+                          setActiveTab('reading-room');
+                        }}
+                        className="text-[11px] uppercase tracking-wider text-[#7C609C] hover:text-[#321C47]"
+                      >
+                        Open Review →
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="paper-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#633E8F] font-semibold">2026 Reading Odyssey</span>
+                    <Icon name="Award" size={16} className="text-[#C4A052]" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-serif-display text-4xl font-semibold text-[#321C47]">{stats.completedCount}</span>
+                    <span className="text-sm text-[#7C609C]">of {settings.yearlyGoal} volumes completed</span>
+                  </div>
+                  <div className="w-full h-2.5 bg-[#E7DAF5] rounded-full overflow-hidden my-3">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#734F9E] to-[#B497D6] transition-all duration-500"
+                      style={{ width: `${goalPct}%` }}
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 pt-3 text-center">
+                    <div className="p-2.5 rounded-xl bg-[#F2E9FC] border border-[#DECFF0]">
+                      <div className="font-serif-display text-xl font-semibold text-[#321C47]">{stats.totalPages.toLocaleString()}</div>
+                      <div className="text-[10px] uppercase tracking-wider text-[#7C609C]">Pages Read</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#F2E9FC] border border-[#DECFF0]">
+                      <div className="font-serif-display text-xl font-semibold text-[#321C47]">{stats.avgRating}★</div>
+                      <div className="text-[10px] uppercase tracking-wider text-[#7C609C]">Avg Rating</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-[#F2E9FC] border border-[#DECFF0]">
+                      <div className="font-serif-display text-xl font-semibold text-[#321C47]">{cocktails.length}</div>
+                      <div className="text-[10px] uppercase tracking-wider text-[#7C609C]">Cocktails</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-5 pt-3 border-t border-[#DECFF0] flex justify-between items-center text-xs">
+                  <span className="text-[#7C609C]">{books.filter((b) => b.isFavorite).length} Favorite Volumes</span>
+                  <button
+                    onClick={() => setShowBrandingModal(true)}
+                    className="text-[#5E417E] hover:underline uppercase tracking-wider text-[11px]"
+                  >
+                    Adjust Goal
+                  </button>
+                </div>
+              </div>
+
+              <div className="paper-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#734F9E] font-semibold">Latest Parlor Creation</span>
+                    <Icon name="Wine" size={16} className="text-[#C4A052]" />
+                  </div>
+                  {latestCocktail ? (
+                    <div className="space-y-2">
+                      <h3 className="font-cursive text-3xl text-[#321C47]">{latestCocktail.name}</h3>
+                      {latestCocktail.bookTitle && (
+                        <p className="text-xs italic text-[#734F9E]">Inspired by “{latestCocktail.bookTitle}”</p>
+                      )}
+                      <p className="text-xs text-[#492E66]/90 leading-relaxed line-clamp-3 pt-1">
+                        {latestCocktail.bookConnection || latestCocktail.instructions}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[10px] text-[#492E66] border border-[#D4BEEB]">
+                          {latestCocktail.baseSpirit}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[10px] text-[#492E66] border border-[#D4BEEB]">
+                          {latestCocktail.glassware}
+                        </span>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+                <div className="mt-5 pt-3 border-t border-[#DECFF0] flex justify-between items-center">
+                  <StarRating value={latestCocktail?.rating || 5} size={14} />
+                  <button
+                    onClick={() => setActiveTab('cocktails')}
+                    className="text-[11px] uppercase tracking-wider text-[#583A7E] hover:underline font-medium"
+                  >
+                    Visit Cocktail Parlor →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Journal Reflections & Favorite Collection */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="paper-card rounded-2xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">Recent Journal Inscriptions</h3>
+                  <button onClick={() => setActiveTab('journal')} className="text-xs uppercase tracking-wider text-[#7C609C] hover:text-[#321C47]">
+                    Open Journal →
+                  </button>
+                </div>
+                <div className="space-y-3">
+                  {recentEntries.map((entry) => (
+                    <div key={entry.id} className="p-4 rounded-xl bg-[#F6EFFC] border border-[#DECFF0] space-y-1.5">
+                      <div className="flex items-center justify-between text-xs text-[#7C609C]">
+                        <span className="uppercase tracking-wider font-semibold text-[#583A7E]">
+                          {entry.entryType === 'monthly' ? `Monthly Reflection · ${entry.monthLabel}` : entry.bookTitle || 'Free Reflection'}
+                        </span>
+                        <span>{entry.date}</span>
+                      </div>
+                      {entry.favoriteQuote && (
+                        <p className="text-xs italic text-[#321C47] border-l-2 border-[#C4A052] pl-2.5">
+                          {entry.favoriteQuote}
+                        </p>
+                      )}
+                      <p className="text-xs text-[#492E66]/90 line-clamp-2">{entry.thoughts}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="paper-card rounded-2xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">Treasured Favorite Volumes</h3>
+                  <button
+                    onClick={() => {
+                      setSelectedShelf('Favorite Books');
+                      setActiveTab('shelves');
+                    }}
+                    className="text-xs uppercase tracking-wider text-[#7C609C] hover:text-[#321C47]"
+                  >
+                    View Collection →
+                  </button>
+                </div>
+                <div className="space-y-3">
+                  {books.filter((b) => b.isFavorite).slice(0, 3).map((book) => (
+                    <div
+                      key={book.id}
+                      onClick={() => setSelectedBookDetail(book)}
+                      className="p-3.5 rounded-xl bg-[#F6EFFC] border border-[#DECFF0] hover:border-[#9D7EC4] transition cursor-pointer flex items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-3.5 h-11 rounded-sm shrink-0 shadow-sm border border-[#E6C77A]/40" style={{ backgroundColor: book.spineColor }} />
+                        <div>
+                          <h4 className="font-cursive text-2xl text-[#321C47] leading-none">{book.title}</h4>
+                          <p className="text-xs text-[#7C609C] pt-1">{book.author} · {book.genre}</p>
+                        </div>
+                      </div>
+                      <StarRating value={book.rating} size={13} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const renderBookshelves = () => (
+        <div className="space-y-6">
+          <div className="paper-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">Curated Library</span>
+              <h2 className="font-cursive text-4xl text-[#321C47]">My Personal Bookshelves</h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative">
+                <span className="absolute left-3 top-2.5 text-[#8B68B5]"><Icon name="Search" size={14} /></span>
+                <input
+                  type="text"
+                  value={shelfSearch}
+                  onChange={(e) => setShelfSearch(e.target.value)}
+                  placeholder="Search title, author, notes..."
+                  className="pl-9 pr-3 py-1.5 rounded-full bg-[#FCF9FF] border border-[#D4BEEB] text-xs text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                />
+              </div>
+              <select
+                value={shelfGenreFilter}
+                onChange={(e) => setShelfGenreFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-full bg-[#FCF9FF] border border-[#D4BEEB] text-xs text-[#321C47] focus:outline-none"
+              >
+                {allGenres.map((g) => (
+                  <option key={g} value={g}>{g === 'All' ? 'All Genres' : g}</option>
+                ))}
+              </select>
+              <button
+                onClick={() => setShowGoodreadsModal(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F3E9FF] border border-[#C8B2E3] text-[#492E66] text-xs uppercase tracking-wider hover:border-[#8B68B5] transition"
+              >
+                <Icon name="Upload" size={13} className="text-[#734F9E]" /> Import Goodreads
+              </button>
+              <button
+                onClick={openAddBook}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52] transition"
+              >
+                <Icon name="Plus" size={14} className="text-[#E6C77A]" /> Add Book
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {['All', ...SHELF_CATEGORIES].map((shelf) => {
+              const count =
+                shelf === 'All'
+                  ? books.length
+                  : shelf === 'Favorite Books'
+                  ? books.filter((b) => b.isFavorite).length
+                  : books.filter((b) => b.shelf === shelf).length;
+              const active = selectedShelf === shelf;
+              return (
+                <button
+                  key={shelf}
+                  onClick={() => setSelectedShelf(shelf)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs transition border ${
+                    active
+                      ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B] shadow-sm'
+                      : 'bg-[#FCF9FF] text-[#492E66] border-[#D4BEEB] hover:border-[#8B68B5]'
+                  }`}
+                >
+                  {shelf} <span className="opacity-75 ml-1">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredShelfBooks.map((book) => {
+              const linkedDrink = cocktails.find((c) => c.bookId === book.id);
+              const pct = book.pageCount ? Math.min(100, Math.round(((book.currentPage || 0) / book.pageCount) * 100)) : 0;
+              return (
+                <div key={book.id} className="paper-card rounded-2xl p-5 flex flex-col justify-between hover:border-[#9D7EC4] transition">
+                  <div className="flex gap-4">
+                    {renderBookCoverVisual(book)}
+                    <div className="flex-1 space-y-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[10px] uppercase tracking-wider text-[#583A7E]">
+                          {book.shelf}
+                        </span>
+                        <button
+                          onClick={() => persistBooks(books.map((b) => (b.id === book.id ? { ...b, isFavorite: !b.isFavorite } : b)))}
+                          title="Toggle Favorite"
+                        >
+                          <Icon
+                            name="Heart"
+                            size={15}
+                            fill={book.isFavorite ? '#8B68B5' : 'none'}
+                            className={book.isFavorite ? 'text-[#8B68B5]' : 'text-[#CCBBE0]'}
+                          />
+                        </button>
+                      </div>
+                      <h3 className="font-cursive text-3xl text-[#321C47] leading-tight pt-0.5">{book.title}</h3>
+                      <p className="text-xs italic text-[#7C609C]">{book.author} · {book.pubYear}</p>
+                      <p className="text-[11px] text-[#583A7E]">{book.genre} · {book.format}</p>
+                      <StarRating
+                        value={book.rating}
+                        size={13}
+                        onChange={(r) => persistBooks(books.map((b) => (b.id === book.id ? { ...b, rating: r } : b)))}
+                      />
+                    </div>
+                  </div>
+
+                  {book.notes && (
+                    <p className="mt-4 text-xs italic text-[#492E66]/85 bg-[#F6EFFC] p-3 rounded-xl border border-[#DECFF0] line-clamp-2">
+                      “{book.notes}”
+                    </p>
+                  )}
+
+                  {linkedDrink && (
+                    <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#633E8F]">
+                      <Icon name="Wine" size={13} className="text-[#C4A052]" />
+                      <span>Paired with <strong>{linkedDrink.name}</strong></span>
+                    </div>
+                  )}
+
+                  <div className="mt-4 pt-3 border-t border-[#DECFF0] space-y-2">
+                    <div className="flex justify-between text-[11px] text-[#7C609C]">
+                      <span>{book.currentPage || 0} / {book.pageCount} pages</span>
+                      <span>{pct}%</span>
+                    </div>
+                    <div className="w-full h-1.5 bg-[#E7DAF5] rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-[#583A7E] to-[#9D7EC4]" style={{ width: `${pct}%` }} />
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <button
+                        onClick={() => {
+                          setReviewBookId(book.id);
+                          setActiveTab('reading-room');
+                        }}
+                        className="text-[11px] uppercase tracking-wider text-[#583A7E] hover:underline font-medium"
+                      >
+                        Guided Review
+                      </button>
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          onClick={() => {
+                            setEditingBook({ ...book });
+                            setShowBookModal(true);
+                          }}
+                          className="text-[#7C609C] hover:text-[#321C47]"
+                          title="Edit Volume"
+                        >
+                          <Icon name="Edit3" size={14} />
+                        </button>
+                        <button
+                          onClick={() => deleteBookRecord(book.id)}
+                          className="text-[#7C609C] hover:text-[#8E3B68]"
+                          title="Delete Volume"
+                        >
+                          <Icon name="Trash2" size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+
+      const renderReadingRoom = () => {
+        const selectedBook = books.find((b) => b.id === reviewBookId) || books[0];
+        const currentStepObj = REVIEW_STEPS[reviewStep];
+
+        const updateSectionField = (section, field, value) => {
+          setReviewDraft((prev) => ({
+            ...prev,
+            [section]: { ...prev[section], [field]: value },
+          }));
+        };
+
+        return (
+          <div className="space-y-6">
+            <div className="paper-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">Guided Book Reflections</span>
+                <h2 className="font-cursive text-4xl text-[#321C47]">The Reading Room</h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <select
+                  value={reviewBookId}
+                  onChange={(e) => {
+                    setReviewBookId(e.target.value);
+                    setReviewStep(0);
+                  }}
+                  className="px-4 py-2 rounded-full bg-[#FCF9FF] border border-[#C8B2E3] text-xs text-[#321C47] font-medium"
+                >
+                  {books.map((b) => (
+                    <option key={b.id} value={b.id}>{b.title} — {b.author}</option>
+                  ))}
+                </select>
+                <button
+                  onClick={saveGuidedReview}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52] transition"
+                >
+                  <Icon name="Save" size={14} className="text-[#E6C77A]" /> Save Progress
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              {REVIEW_STEPS.map((st, idx) => (
+                <button
+                  key={st.key}
+                  onClick={() => setReviewStep(idx)}
+                  className={`p-3 rounded-xl text-left border transition ${
+                    reviewStep === idx
+                      ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B] shadow-sm'
+                      : 'bg-[#FCF9FF] text-[#492E66] border-[#DECFF0] hover:border-[#9D7EC4]'
+                  }`}
+                >
+                  <div className="text-[10px] uppercase tracking-widest opacity-75">Chapter {idx + 1}</div>
+                  <div className="font-serif-display text-sm font-semibold line-clamp-1">{st.title.replace(/^[IVX]+\.\s*/, '')}</div>
+                </button>
+              ))}
+            </div>
+
+            <div className="paper-card gold-border rounded-2xl p-6 md:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#DECFF0]">
+                <div>
+                  <h3 className="font-cursive text-3xl md:text-4xl text-[#321C47]">{currentStepObj.title}</h3>
+                  <p className="text-xs italic text-[#7C609C]">{currentStepObj.subtitle}</p>
+                </div>
+                {selectedBook && (
+                  <div className="flex items-center gap-3 bg-[#F6EFFC] px-4 py-2 rounded-xl border border-[#DECFF0]">
+                    <div>
+                      <div className="font-cursive text-xl text-[#321C47]">{selectedBook.title}</div>
+                      <div className="text-[11px] text-[#7C609C]">{selectedBook.author} · {selectedBook.pageCount} pp.</div>
+                    </div>
+                    <StarRating
+                      value={reviewDraft.rating}
+                      size={15}
+                      onChange={(r) => setReviewDraft((p) => ({ ...p, rating: r }))}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {reviewStep === 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    ['whyChose', 'Why did I choose this book?'],
+                    ['expectations', 'What were my expectations before opening it?'],
+                    ['openingHook', 'Did the opening pages capture my attention?'],
+                    ['writingImpression', 'What was my initial impression of the writing style?'],
+                  ].map(([field, label]) => (
+                    <div key={field} className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.firstImpressions[field]}
+                        onChange={(e) => updateSectionField('firstImpressions', field, e.target.value)}
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                        placeholder="Write your reflection here..."
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {reviewStep === 1 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    ['loved', 'What did I love most about this book?'],
+                    ['disliked', 'What did I dislike or wish were different?'],
+                    ['pacing', 'Was the pacing enjoyable?'],
+                    ['characterConnection', 'Did I connect deeply with the characters?'],
+                    ['emotions', 'What emotions did the story evoke?'],
+                    ['metExpectations', 'Did the story meet my expectations?'],
+                  ].map(([field, label]) => (
+                    <div key={field} className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.readingExperience[field]}
+                        onChange={(e) => updateSectionField('readingExperience', field, e.target.value)}
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {reviewStep === 2 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    ['favoriteChar', 'Favorite character & why'],
+                    ['leastFavoriteChar', 'Least favorite character'],
+                    ['mostRelatable', 'Most relatable character'],
+                    ['bestDevelopment', 'Best character development arc'],
+                    ['favoriteDynamic', 'Favorite relationship or dynamic'],
+                  ].map(([field, label]) => (
+                    <div key={field} className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.characterCorner[field]}
+                        onChange={(e) => updateSectionField('characterCorner', field, e.target.value)}
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {reviewStep === 3 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    ['majorThemes', 'Major themes woven through the story'],
+                    ['hiddenMeanings', 'Hidden meanings or symbolism'],
+                    ['importantMessages', 'Important messages'],
+                    ['personalConnections', 'Personal connections to my own life'],
+                    ['learned', 'What I learned from this volume'],
+                    ['willRemember', 'What I will remember years from now'],
+                  ].map(([field, label]) => (
+                    <div key={field} className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.themes[field]}
+                        onChange={(e) => updateSectionField('themes', field, e.target.value)}
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {reviewStep === 4 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {[
+                    ['favoriteScenes', 'Favorite scenes'],
+                    ['favoriteQuotes', 'Favorite quotes'],
+                    ['memorablePassage', 'Most memorable passage'],
+                    ['biggestSurprise', 'Biggest surprise'],
+                    ['plotTwists', 'Plot twists that stunned me'],
+                    ['emotionalMoments', 'Moments that made me emotional'],
+                  ].map(([field, label]) => (
+                    <div key={field} className="space-y-1.5">
+                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.favoriteMoments[field]}
+                        onChange={(e) => updateSectionField('favoriteMoments', field, e.target.value)}
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {reviewStep === 5 && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {[
+                      ['wouldRecommend', 'Would I recommend it?'],
+                      ['whoWouldEnjoy', 'Who would enjoy this book most?'],
+                      ['wouldReread', 'Would I reread it?'],
+                      ['endingSatisfied', 'Did the ending satisfy me?'],
+                      ['verdict', 'Overall literary verdict'],
+                    ].map(([field, label]) => (
+                      <div key={field} className="space-y-1.5">
+                        <label className="text-xs font-semibold text-[#492E66]">{label}</label>
+                        <textarea
+                          rows={2}
+                          value={reviewDraft.finalThoughts[field]}
+                          onChange={(e) => updateSectionField('finalThoughts', field, e.target.value)}
+                          className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-[#EDE3F9] border border-[#C8B2E3] space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-[#4A2C6B] font-semibold text-xs uppercase tracking-wider">
+                        <Icon name="ShieldAlert" size={16} /> Spoiler Vault — Protected Reflections
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowSpoilers(!showSpoilers)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs"
+                      >
+                        <Icon name={showSpoilers ? 'EyeOff' : 'Eye'} size={13} />
+                        {showSpoilers ? 'Conceal Spoilers' : 'Reveal Spoiler Section'}
+                      </button>
+                    </div>
+                    {showSpoilers ? (
+                      <textarea
+                        rows={3}
+                        value={reviewDraft.spoilers}
+                        onChange={(e) => setReviewDraft((p) => ({ ...p, spoilers: e.target.value }))}
+                        placeholder="Inscribe ending twists, character fates, and unguarded spoiler thoughts..."
+                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47]"
+                      />
+                    ) : (
+                      <p className="text-xs italic text-[#7C609C]">
+                        Spoiler thoughts are sealed behind a velvet curtain until you choose to reveal them.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between pt-4 border-t border-[#DECFF0]">
+                <button
+                  disabled={reviewStep === 0}
+                  onClick={() => setReviewStep((s) => Math.max(0, s - 1))}
+                  className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-[#C8B2E3] text-xs uppercase tracking-wider text-[#492E66] disabled:opacity-40"
+                >
+                  <Icon name="ChevronLeft" size={14} /> Previous Section
+                </button>
+
+                <div className="flex items-center gap-2">
+                  {reviewStep === REVIEW_STEPS.length - 1 ? (
+                    <button
+                      onClick={() => {
+                        saveGuidedReview();
+                        setDeskBookId(reviewBookId);
+                        setActiveTab('writing-desk');
+                      }}
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#633E8F] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#4A2C6B]"
+                    >
+                      <Icon name="Sparkles" size={14} /> Complete & Draft Essay
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setReviewStep((s) => Math.min(REVIEW_STEPS.length - 1, s + 1))}
+                      className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52]"
+                    >
+                      Next Section <Icon name="ChevronRight" size={14} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const renderCocktailParlor = () => {
+        const visibleCocktails = cocktails.filter((c) => {
+          if (cocktailFilter === 'book') return c.type === 'book';
+          if (cocktailFilter === 'personal') return c.type === 'personal' && !c.isMocktail;
+          if (cocktailFilter === 'mocktail') return c.isMocktail;
+          return true;
+        });
+
+        return (
+          <div className="space-y-6">
+            <div className="paper-card gold-border rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#734F9E]">Vintage Mixology Ledger</span>
+                <h2 className="font-cursive text-4xl text-[#321C47]">The Cocktail Parlor</h2>
+                <p className="text-xs italic text-[#7C609C] mt-1">
+                  Every story deserves its own signature pour—craft book-inspired pairings or personal house recipes.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => {
+                    setCocktailMode('book');
+                    setShowCocktailModal(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52]"
+                >
+                  <Icon name="BookOpen" size={14} className="text-[#E6C77A]" /> Book-Inspired Pairing
+                </button>
+                <button
+                  onClick={() => {
+                    setCocktailMode('personal');
+                    setShowCocktailModal(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#734F9E] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#5D3C85]"
+                >
+                  <Icon name="Wine" size={14} className="text-[#E6C77A]" /> House Mixology / Mocktail
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['all', 'All Vintage Recipes'],
+                ['book', 'Book-Inspired Pairings'],
+                ['personal', 'Personal Mixology'],
+                ['mocktail', 'Zero-Proof Mocktails'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setCocktailFilter(id)}
+                  className={`px-4 py-1.5 rounded-full text-xs border transition ${
+                    cocktailFilter === id
+                      ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B]'
+                      : 'bg-[#FCF9FF] text-[#492E66] border-[#D4BEEB]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {visibleCocktails.map((drink) => (
+                <div key={drink.id} className="paper-card gold-border rounded-2xl p-6 space-y-4 relative">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[#583A7E] border border-[#D4BEEB]">
+                          {drink.isMocktail ? 'Zero-Proof Botanical' : drink.type === 'book' ? 'Literary Pairing' : 'House Original'}
+                        </span>
+                        <span className="text-[11px] text-[#7C609C]">{drink.glassware}</span>
+                      </div>
+                      <h3 className="font-cursive text-3xl md:text-4xl text-[#321C47] mt-1">{drink.name}</h3>
+                      {drink.bookTitle && (
+                        <p className="text-xs italic text-[#734F9E]">Inspired by “{drink.bookTitle}”</p>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <StarRating value={drink.rating} size={14} />
+                      <button
+                        onClick={() => persistCocktails(cocktails.filter((c) => c.id !== drink.id))}
+                        className="text-[#7C609C] hover:text-[#8E3B68]"
+                        title="Remove Recipe"
+                      >
+                        <Icon name="Trash2" size={14} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#DECFF0]">
+                    <div>
+                      <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#8B68B5] font-semibold mb-1.5">Measurements & Spirits</h4>
+                      <ul className="space-y-1 text-xs text-[#321C47]">
+                        {drink.ingredients.map((ing, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="text-[#C4A052]">•</span>
+                            <span>{ing}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <div>
+                        <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#8B68B5] font-semibold mb-1">Preparation</h4>
+                        <p className="text-xs text-[#492E66]/90 leading-relaxed">{drink.instructions}</p>
+                      </div>
+                      <p className="text-[11px] text-[#633E8F]">
+                        <strong>Garnish:</strong> {drink.garnish}
+                      </p>
+                      <p className="text-[11px] text-[#7C609C]">
+                        <strong>Profile:</strong> {drink.flavorProfile}
+                      </p>
+                    </div>
+                  </div>
+
+                  {drink.bookConnection && (
+                    <div className="p-3.5 rounded-xl bg-[#F6EFFC] border border-[#DECFF0] text-xs italic text-[#492E66]">
+                      “{drink.bookConnection}”
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      const renderJournal = () => {
+        const visibleEntries = journalEntries.filter((j) =>
+          journalFilter === 'all' ? true : j.entryType === journalFilter
+        );
+
+        return (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 paper-card gold-border rounded-2xl p-6 space-y-4 h-fit">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">Personal Ledger</span>
+                <h2 className="font-cursive text-4xl text-[#321C47]">Inscribe New Entry</h2>
+              </div>
+
+              <div className="flex gap-2">
+                {[
+                  ['daily', 'Daily Log'],
+                  ['monthly', 'Monthly Reflection'],
+                  ['free', 'Free Writing'],
+                ].map(([t, label]) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setJournalFormType(t)}
+                    className={`px-3 py-1 rounded-full text-xs border ${
+                      journalFormType === t
+                        ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B]'
+                        : 'bg-[#FCF9FF] text-[#492E66] border-[#D4BEEB]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={saveJournalEntry} className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-[11px] uppercase tracking-wider text-[#7C609C]">Date</label>
+                    <input
+                      type="date"
+                      value={journalForm.date}
+                      onChange={(e) => setJournalForm((p) => ({ ...p, date: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  {journalFormType === 'daily' && (
+                    <div>
+                      <label className="text-[11px] uppercase tracking-wider text-[#7C609C]">Book Title</label>
+                      <input
+                        type="text"
+                        list="book-titles-list"
+                        value={journalForm.bookTitle}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, bookTitle: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                      <datalist id="book-titles-list">
+                        {books.map((b) => <option key={b.id} value={b.title} />)}
+                      </datalist>
+                    </div>
+                  )}
+                  {journalFormType === 'monthly' && (
+                    <div>
+                      <label className="text-[11px] uppercase tracking-wider text-[#7C609C]">Month</label>
+                      <input
+                        type="text"
+                        value={journalForm.monthLabel}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, monthLabel: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {journalFormType === 'daily' && (
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Pages Read</label>
+                      <input
+                        type="number"
+                        value={journalForm.pagesRead}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, pagesRead: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Minutes</label>
+                      <input
+                        type="number"
+                        value={journalForm.durationMinutes}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, durationMinutes: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Current Page</label>
+                      <input
+                        type="number"
+                        value={journalForm.currentPage}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, currentPage: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {journalFormType === 'monthly' && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Favorite Book</label>
+                      <input
+                        type="text"
+                        value={journalForm.favoriteBook}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, favoriteBook: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Favorite Cocktail</label>
+                      <input
+                        type="text"
+                        value={journalForm.favoriteCocktail}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, favoriteCocktail: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <label className="text-[11px] uppercase tracking-wider text-[#7C609C]">Favorite Quote</label>
+                  <input
+                    type="text"
+                    value={journalForm.favoriteQuote}
+                    onChange={(e) => setJournalForm((p) => ({ ...p, favoriteQuote: e.target.value }))}
+                    placeholder="“Transcribe a line worth keeping...”"
+                    className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs italic"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] uppercase tracking-wider text-[#7C609C]">Thoughts & Reflections</label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={journalForm.thoughts}
+                    onChange={(e) => setJournalForm((p) => ({ ...p, thoughts: e.target.value }))}
+                    placeholder="What stirred your imagination today?"
+                    className="w-full mt-1 p-2.5 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                  />
+                </div>
+
+                {journalFormType === 'daily' && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Predictions</label>
+                      <input
+                        type="text"
+                        value={journalForm.predictions}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, predictions: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] uppercase tracking-wider text-[#7C609C]">Mood / Emotion</label>
+                      <input
+                        type="text"
+                        value={journalForm.emotions}
+                        onChange={(e) => setJournalForm((p) => ({ ...p, emotions: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest hover:bg-[#361E52] transition"
+                >
+                  Save to Reading Journal
+                </button>
+              </form>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex gap-2">
+                  {[
+                    ['all', 'All Pages'],
+                    ['daily', 'Daily Logs'],
+                    ['monthly', 'Monthly Reflections'],
+                    ['free', 'Free Writing'],
+                  ].map(([id, label]) => (
+                    <button
+                      key={id}
+                      onClick={() => setJournalFilter(id)}
+                      className={`px-3 py-1 rounded-full text-xs border ${
+                        journalFilter === id ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B]' : 'bg-[#FCF9FF] text-[#492E66] border-[#D4BEEB]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {visibleEntries.map((entry) => (
+                <div key={entry.id} className="paper-card rounded-2xl p-6 space-y-3">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#8B68B5] font-semibold">
+                        {entry.entryType === 'monthly'
+                          ? `Monthly Reflection · ${entry.monthLabel}`
+                          : entry.entryType === 'free'
+                          ? 'Free Writing Parchment'
+                          : `Daily Reading Log · ${entry.bookTitle}`}
+                      </span>
+                      <div className="text-xs text-[#7C609C] mt-0.5">
+                        {entry.date}
+                        {entry.pagesRead ? ` · ${entry.pagesRead} pages (${entry.durationMinutes} min)` : ''}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => persistJournal(journalEntries.filter((j) => j.id !== entry.id))}
+                      className="text-[#7C609C] hover:text-[#8E3B68]"
+                    >
+                      <Icon name="Trash2" size={14} />
+                    </button>
+                  </div>
+
+                  {entry.favoriteQuote && (
+                    <blockquote className="font-serif-display italic text-base text-[#321C47] border-l-2 border-[#C4A052] pl-3 py-0.5">
+                      {entry.favoriteQuote}
+                    </blockquote>
+                  )}
+
+                  <p className="text-sm text-[#492E66] leading-relaxed whitespace-pre-line">{entry.thoughts}</p>
+
+                  {(entry.predictions || entry.emotions || entry.favoriteCocktail) && (
+                    <div className="pt-2 border-t border-[#DECFF0] flex flex-wrap gap-3 text-xs text-[#7C609C]">
+                      {entry.predictions && <span><strong>Prediction:</strong> {entry.predictions}</span>}
+                      {entry.emotions && <span><strong>Felt:</strong> {entry.emotions}</span>}
+                      {entry.favoriteCocktail && <span><strong>Cocktail Pairing:</strong> {entry.favoriteCocktail}</span>}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      const renderWritingDesk = () => (
+        <div className="space-y-6">
+          <div className="paper-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">Private Editorial Studio</span>
+              <h2 className="font-cursive text-4xl text-[#321C47]">The Writing Desk</h2>
+              <p className="text-xs italic text-[#7C609C]">
+                Weaves your actual guided review answers and cocktail pairing into a polished first-person literary essay—never inventing opinions you didn’t write.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <select
+                value={deskBookId}
+                onChange={(e) => setDeskBookId(e.target.value)}
+                className="px-3.5 py-2 rounded-full bg-[#FCF9FF] border border-[#C8B2E3] text-xs text-[#321C47]"
+              >
+                {books.map((b) => (
+                  <option key={b.id} value={b.id}>{b.title}</option>
+                ))}
+              </select>
+              <button
+                onClick={composeEssayFromReflections}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52]"
+              >
+                <Icon name="Sparkles" size={14} className="text-[#E6C77A]" /> Compose from My Reflections
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="paper-card rounded-2xl p-6 space-y-4">
+              <h3 className="font-cursive text-3xl text-[#321C47]">Manuscript Editor</h3>
+              <input
+                type="text"
+                value={essayTitle}
+                onChange={(e) => setEssayTitle(e.target.value)}
+                placeholder="Essay Headline..."
+                className="w-full p-2.5 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] font-serif-display text-lg text-[#321C47]"
+              />
+              <input
+                type="text"
+                value={essaySubtitle}
+                onChange={(e) => setEssaySubtitle(e.target.value)}
+                placeholder="Editorial Subheadline..."
+                className="w-full p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs italic text-[#7C609C]"
+              />
+              <textarea
+                rows={13}
+                value={essayBody}
+                onChange={(e) => setEssayBody(e.target.value)}
+                placeholder="Select a book above and click 'Compose from My Reflections', or write your literary essay freely..."
+                className="w-full p-3.5 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] leading-relaxed"
+              />
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  onClick={saveCurrentEssay}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#633E8F] text-[#FAF5FF] text-xs uppercase tracking-wider"
+                >
+                  <Icon name="Save" size={14} /> Save Private Draft
+                </button>
+                <button
+                  onClick={exportEssayMarkdown}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C4A052] text-[#321C47] text-xs uppercase tracking-wider hover:bg-[#F2E9FC]"
+                >
+                  <Icon name="Download" size={14} /> Export (.MD)
+                </button>
+              </div>
+            </div>
+
+            <div className="paper-card gold-border rounded-2xl p-8 md:p-10 space-y-5 bg-[#FCF9FF]">
+              <div className="text-center space-y-2 border-b border-[#DECFF0] pb-5">
+                <div className="text-[10px] uppercase tracking-[0.28em] text-[#8B68B5]">
+                  {settings.nookName} · Literary Review
+                </div>
+                <h3 className="font-cursive text-4xl text-[#321C47] leading-tight">
+                  {essayTitle || 'Your Editorial Preview'}
+                </h3>
+                {essaySubtitle && (
+                  <p className="font-serif-display italic text-base text-[#7C609C]">{essaySubtitle}</p>
+                )}
+              </div>
+              <div className="space-y-4 text-sm text-[#492E66] leading-loose whitespace-pre-line">
+                {essayBody || (
+                  <p className="italic text-[#7C609C] text-center py-12">
+                    Your finished essay will appear here formatted like an intimate literary magazine column.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+      const renderLiteraryArchive = () => {
+        const q = archiveQuery.toLowerCase();
+        const archiveItems = [
+          ...books.map((b) => ({
+            id: b.id, category: 'books', title: b.title, subtitle: `${b.author} · ${b.shelf}`,
+            snippet: b.notes || `${b.genre} (${b.pageCount} pages)`,
+          })),
+          ...reviews.map((r) => ({
+            id: r.id, category: 'reviews', title: `Review: ${r.bookTitle}`, subtitle: `Rated ${r.rating}/5 · ${r.updatedAt}`,
+            snippet: r.finalThoughts?.verdict || r.readingExperience?.loved || '',
+          })),
+          ...journalEntries.map((j) => ({
+            id: j.id, category: 'journal', title: j.bookTitle || j.monthLabel || 'Journal Entry', subtitle: j.date,
+            snippet: j.thoughts || '',
+          })),
+          ...journalEntries
+            .filter((j) => j.favoriteQuote)
+            .map((j) => ({
+              id: `${j.id}-q`, category: 'quotes', title: j.favoriteQuote, subtitle: `Collected from ${j.bookTitle || 'Journal'}`,
+              snippet: '',
+            })),
+          ...cocktails.map((c) => ({
+            id: c.id, category: 'cocktails', title: c.name, subtitle: c.bookTitle ? `Paired with ${c.bookTitle}` : 'House Mixology',
+            snippet: `${c.flavorProfile} · ${c.ingredients.join(', ')}`,
+          })),
+          ...savedEssays.map((e) => ({
+            id: e.id, category: 'essays', title: e.title, subtitle: `Saved Essay · ${e.savedAt}`,
+            snippet: e.body.slice(0, 180) + '...',
+          })),
+        ].filter((item) => {
+          const catMatch = archiveCategory === 'all' || item.category === archiveCategory;
+          const textMatch =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.subtitle.toLowerCase().includes(q) ||
+            item.snippet.toLowerCase().includes(q);
+          return catMatch && textMatch;
+        });
+
+        return (
+          <div className="space-y-6">
+            <div className="paper-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B68B5]">Complete Index</span>
+                <h2 className="font-cursive text-4xl text-[#321C47]">My Literary Archive</h2>
+              </div>
+              <div className="relative w-full md:w-80">
+                <span className="absolute left-3.5 top-2.5 text-[#8B68B5]"><Icon name="Search" size={15} /></span>
+                <input
+                  type="text"
+                  value={archiveQuery}
+                  onChange={(e) => setArchiveQuery(e.target.value)}
+                  placeholder="Search books, quotes, cocktails, notes..."
+                  className="w-full pl-9 pr-4 py-2 rounded-full bg-[#FCF9FF] border border-[#D4BEEB] text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                ['all', 'Everything'],
+                ['books', 'Books'],
+                ['reviews', 'Completed Reviews'],
+                ['journal', 'Journal Entries'],
+                ['quotes', 'Favorite Quotes'],
+                ['cocktails', 'Cocktail Recipes'],
+                ['essays', 'Saved Essays'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setArchiveCategory(id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs border ${
+                    archiveCategory === id ? 'bg-[#4A2C6B] text-[#FAF5FF] border-[#4A2C6B]' : 'bg-[#FCF9FF] text-[#492E66] border-[#D4BEEB]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {archiveItems.map((item) => (
+                <div key={item.id} className="paper-card rounded-xl p-5 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#8B68B5] font-semibold">{item.category}</span>
+                    <span className="text-[11px] text-[#7C609C]">{item.subtitle}</span>
+                  </div>
+                  <h3 className="font-serif-display text-lg font-semibold text-[#321C47]">{item.title}</h3>
+                  {item.snippet && <p className="text-xs text-[#492E66]/85 line-clamp-2">{item.snippet}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      const renderYearlyRecap = () => (
+        <div className="space-y-6">
+          <div className="paper-card gold-border rounded-2xl p-8 text-center space-y-2">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-[#8B68B5]">2026 Literary Scrapbook</span>
+            <h2 className="font-cursive text-5xl text-[#321C47]">Your Year in Lavender & Ink</h2>
+            <p className="text-xs italic text-[#7C609C] max-w-xl mx-auto">
+              A private keepsake of every page turned, late-night reflection inscribed, and signature cocktail poured.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { label: 'Volumes Completed', value: stats.completedCount, icon: 'BookOpen' },
+              { label: 'Pages Traversed', value: stats.totalPages.toLocaleString(), icon: 'Feather' },
+              { label: 'Reading Hours', value: `${stats.totalHours}h`, icon: 'Clock' },
+              { label: 'Average Rating', value: `${stats.avgRating} ★`, icon: 'Star' },
+            ].map((kpi) => (
+              <div key={kpi.label} className="paper-card rounded-2xl p-5 text-center space-y-1.5">
+                <div className="mx-auto text-[#8B68B5]"><Icon name={kpi.icon} size={18} /></div>
+                <div className="font-serif-display text-3xl font-semibold text-[#321C47]">{kpi.value}</div>
+                <div className="text-[11px] uppercase tracking-wider text-[#7C609C]">{kpi.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="paper-card rounded-2xl p-6 space-y-4">
+              <h3 className="font-cursive text-3xl text-[#321C47]">Monthly Reading Rhythm</h3>
+              <div className="flex items-end justify-between gap-2 h-40 pt-4">
+                {stats.monthlyActivity.map((m) => {
+                  const barHeight = Math.max(22, Math.min(100, Math.round((m.pages / 950) * 100)));
+                  return (
+                    <div key={m.month} className="flex-1 flex flex-col items-center gap-1.5">
+                      <span className="text-[10px] text-[#7C609C]">{m.pages}p</span>
+                      <div className="w-full bg-[#E7DAF5] rounded-t-md h-28 flex items-end overflow-hidden">
+                        <div
+                          className="w-full bg-gradient-to-t from-[#4A2C6B] to-[#9D7EC4] rounded-t-md transition-all"
+                          style={{ height: `${barHeight}%` }}
+                        />
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#321C47]">{m.month}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="paper-card rounded-2xl p-6 space-y-3">
+              <h3 className="font-cursive text-3xl text-[#321C47]">Beloved Genres</h3>
+              {stats.favoriteGenres.map(([genre, count]) => (
+                <div key={genre} className="flex items-center justify-between p-2.5 rounded-xl bg-[#F6EFFC] border border-[#DECFF0]">
+                  <span className="text-xs font-medium text-[#321C47]">{genre}</span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[#583A7E]">{count} books</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="paper-card rounded-2xl p-6 space-y-3">
+              <h3 className="font-cursive text-3xl text-[#321C47]">Most-Read Authors</h3>
+              {stats.topAuthors.map(([author, count]) => (
+                <div key={author} className="flex items-center justify-between p-2.5 rounded-xl bg-[#F6EFFC] border border-[#DECFF0]">
+                  <span className="text-xs font-medium text-[#321C47]">{author}</span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#EDE3F9] text-[#633E8F]">{count} vol.</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          {/* Top Vintage Lavender Masthead */}
+          <header className="sticky top-0 z-40 bg-[#FCF9FF]/95 backdrop-blur-md border-b border-[#DECFF0]">
+            <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <button onClick={() => setActiveTab('home')} className="flex items-center gap-3 text-left group">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#583A7E] to-[#321C47] border border-[#C4A052] flex items-center justify-center text-[#F4DFAD] font-cursive text-xl shadow-sm">
+                  {settings.ownerInitials}
+                </div>
+                <div>
+                  <div className="font-cursive text-2xl md:text-3xl text-[#321C47] leading-none group-hover:text-[#734F9E] transition">
+                    {settings.nookName}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#7C609C] flex items-center gap-1.5 mt-0.5">
+                    <Icon name="Lock" size={10} className="text-[#734F9E]" />
+                    <span>Private Sanctuary · {lastSavedTime}</span>
+                  </div>
+                </div>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {user ? (
+                  <button
+                    onClick={handleCloudSignOut}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EDE3F9] border border-[#C4A052] text-xs text-[#321C47] hover:bg-[#E2D2F5]"
+                    title={`Signed in as ${user.email} — click to sign out`}
+                  >
+                    <Icon name="Cloud" size={13} className="text-[#734F9E]" />
+                    <span>Synced ({user.displayName?.split(' ')[0] || 'Cloud'})</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleCloudSignIn}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#734F9E] text-[#FAF5FF] text-xs hover:bg-[#5D3C85]"
+                  >
+                    <Icon name="Cloud" size={13} className="text-[#E6C77A]" />
+                    <span>Connect Cloud</span>
+                  </button>
+                )}
+                <button
+                  onClick={() => setShowInstallModal(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3E9FF] border border-[#C8B2E3] text-xs text-[#492E66] hover:border-[#8B68B5]"
+                >
+                  <Icon name="Smartphone" size={13} className="text-[#734F9E]" />
+                  <span>Add to Home Screen</span>
+                </button>
+                <button
+                  onClick={() => setShowBrandingModal(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FCF9FF] border border-[#D4BEEB] text-xs text-[#492E66] hover:border-[#8B68B5]"
+                >
+                  <Icon name="Settings" size={13} className="text-[#8B68B5]" />
+                  <span>Personalize</span>
+                </button>
+                <button
+                  onClick={() => setShowBackupModal(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs hover:bg-[#361E52]"
+                >
+                  <Icon name="Download" size={13} className="text-[#E6C77A]" />
+                  <span>Backup & Transfer (.JSON)</span>
+                </button>
+              </div>
+            </div>
+
+            <nav className="max-w-7xl mx-auto px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+              {NAV_ITEMS.map((item) => {
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition ${
+                      active
+                        ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
+                        : 'text-[#492E66] hover:bg-[#EDE3F9]'
+                    }`}
+                  >
+                    <Icon name={item.icon} size={13} className={active ? 'text-[#E6C77A]' : 'text-[#8B68B5]'} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </header>
+
+          {toastMsg && (
+            <div className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#321C47] text-[#FAF5FF] border border-[#C4A052] shadow-xl text-xs flex items-center gap-2">
+              <Icon name="Sparkles" size={14} className="text-[#E6C77A]" />
+              <span>{toastMsg}</span>
+            </div>
+          )}
+
+          <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+            {activeTab === 'home' && renderHomeLibrary()}
+            {activeTab === 'shelves' && renderBookshelves()}
+            {activeTab === 'reading-room' && renderReadingRoom()}
+            {activeTab === 'cocktails' && renderCocktailParlor()}
+            {activeTab === 'journal' && renderJournal()}
+            {activeTab === 'writing-desk' && renderWritingDesk()}
+            {activeTab === 'archive' && renderLiteraryArchive()}
+            {activeTab === 'recap' && renderYearlyRecap()}
+          </main>
+
+          <footer className="border-t border-[#DECFF0] bg-[#F2E9FC]/70 py-6 text-center text-xs text-[#7C609C]">
+            <p className="font-cursive text-2xl text-[#321C47]">{settings.nookName}</p>
+            <p className="mt-1">Every book leaves a memory, every memory becomes a story, and every story deserves its own cocktail.</p>
+          </footer>
+
+          {/* MODAL: Brand Customization */}
+          {showBrandingModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="paper-card gold-border rounded-2xl max-w-lg w-full p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">Personalize Your Sanctuary</h3>
+                  <button onClick={() => setShowBrandingModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Sanctuary Name</label>
+                    <input
+                      type="text"
+                      value={settings.nookName}
+                      onChange={(e) => setSettings((s) => ({ ...s, nookName: e.target.value }))}
+                      className="w-full mt-1 p-2.5 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Subtitle</label>
+                    <input
+                      type="text"
+                      value={settings.subtitle}
+                      onChange={(e) => setSettings((s) => ({ ...s, subtitle: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs font-semibold text-[#492E66]">Monogram / Initials</label>
+                      <input
+                        type="text"
+                        maxLength={6}
+                        value={settings.ownerInitials}
+                        onChange={(e) => setSettings((s) => ({ ...s, ownerInitials: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-[#492E66]">Annual Reading Goal</label>
+                      <input
+                        type="number"
+                        value={settings.yearlyGoal}
+                        onChange={(e) => setSettings((s) => ({ ...s, yearlyGoal: Number(e.target.value) || 12 }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Welcome Inscription</label>
+                    <textarea
+                      rows={3}
+                      value={settings.welcomeMessage}
+                      onChange={(e) => setSettings((s) => ({ ...s, welcomeMessage: e.target.value }))}
+                      className="w-full mt-1 p-2.5 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    setShowBrandingModal(false);
+                    notify('Your sanctuary branding has been saved.');
+                  }}
+                  className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest"
+                >
+                  Save Branding
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL: Add / Edit Book */}
+          {showBookModal && editingBook && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+              <form onSubmit={saveBookRecord} className="paper-card gold-border rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">
+                    {books.some((b) => b.id === editingBook.id) ? 'Edit Volume Details' : 'Shelve a New Volume'}
+                  </h3>
+                  <button type="button" onClick={() => setShowBookModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Book Title *</label>
+                    <input
+                      required
+                      type="text"
+                      value={editingBook.title}
+                      onChange={(e) => setEditingBook((b) => ({ ...b, title: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Author *</label>
+                    <input
+                      required
+                      type="text"
+                      value={editingBook.author}
+                      onChange={(e) => setEditingBook((b) => ({ ...b, author: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Bookshelf</label>
+                    <select
+                      value={editingBook.shelf}
+                      onChange={(e) => setEditingBook((b) => ({ ...b, shelf: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    >
+                      {SHELF_CATEGORIES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Genre</label>
+                    <input
+                      type="text"
+                      value={editingBook.genre}
+                      onChange={(e) => setEditingBook((b) => ({ ...b, genre: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="text-[11px] text-[#7C609C]">Year</label>
+                      <input
+                        type="text"
+                        value={editingBook.pubYear}
+                        onChange={(e) => setEditingBook((b) => ({ ...b, pubYear: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] text-[#7C609C]">Pages</label>
+                      <input
+                        type="number"
+                        value={editingBook.pageCount}
+                        onChange={(e) => setEditingBook((b) => ({ ...b, pageCount: Number(e.target.value) }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] text-[#7C609C]">Current</label>
+                      <input
+                        type="number"
+                        value={editingBook.currentPage}
+                        onChange={(e) => setEditingBook((b) => ({ ...b, currentPage: Number(e.target.value) }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Format</label>
+                    <select
+                      value={editingBook.format}
+                      onChange={(e) => setEditingBook((b) => ({ ...b, format: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    >
+                      <option>Hardcover</option>
+                      <option>Collector Hardcover</option>
+                      <option>Paperback</option>
+                      <option>Vintage Clothbound</option>
+                      <option>E-Book / Kindle</option>
+                      <option>Audiobook</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Real Cover Image vs Custom Lavender/Purple Binding */}
+                <div className="p-4 rounded-xl bg-[#F5EEFC] border border-[#DECFF0] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#321C47]">Cover Appearance: Real Cover or Purple Binding Scheme</span>
+                    {editingBook.coverUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setEditingBook((b) => ({ ...b, coverUrl: '' }))}
+                        className="text-[11px] text-[#8E3B68] hover:underline"
+                      >
+                        Remove Cover & Use Purple Binding
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-4 items-center">
+                    {renderBookCoverVisual(editingBook, true)}
+
+                    <div className="flex-1 w-full space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs cursor-pointer hover:bg-[#361E52]">
+                          <Icon name="Upload" size={13} />
+                          <span>Upload Cover Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              try {
+                                const dataUrl = await compressImageFile(file);
+                                setEditingBook((b) => ({ ...b, coverUrl: dataUrl }));
+                                notify('Book cover attached.');
+                              } catch {
+                                notify('Could not process image. Try pasting an image URL instead.');
+                              }
+                            }}
+                          />
+                        </label>
+                        <input
+                          type="url"
+                          value={editingBook.coverUrl?.startsWith('data:') ? '' : editingBook.coverUrl || ''}
+                          onChange={(e) => setEditingBook((b) => ({ ...b, coverUrl: e.target.value }))}
+                          placeholder="Or paste real book cover image URL..."
+                          className="flex-1 min-w-[180px] p-1.5 rounded-lg bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] text-[#7C609C] block mb-1.5">
+                          Or Choose a Lavender & Purple Binding Shade ({PURPLE_PALETTE.find((p) => p.hex === editingBook.spineColor)?.name || 'Custom Violet'}):
+                        </label>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {PURPLE_PALETTE.map((shade) => (
+                            <button
+                              key={shade.id}
+                              type="button"
+                              onClick={() => setEditingBook((b) => ({ ...b, spineColor: shade.hex }))}
+                              title={`${shade.name} (${shade.group})`}
+                              className={`w-6 h-6 rounded-full border-2 transition ${
+                                editingBook.spineColor === shade.hex ? 'border-[#C4A052] scale-115 shadow-sm' : 'border-white/80'
+                              }`}
+                              style={{ backgroundColor: shade.hex }}
+                            />
+                          ))}
+                          <input
+                            type="color"
+                            value={editingBook.spineColor || '#583A7E'}
+                            onChange={(e) => setEditingBook((b) => ({ ...b, spineColor: e.target.value }))}
+                            title="Pick custom purple/lavender hex"
+                            className="w-6 h-6 rounded-full border border-[#DECFF0] cursor-pointer bg-transparent"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-4 pt-1">
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#492E66]">
+                          <span>Texture:</span>
+                          {['leather', 'linen'].map((st) => (
+                            <button
+                              key={st}
+                              type="button"
+                              onClick={() => setEditingBook((b) => ({ ...b, bindingStyle: st }))}
+                              className={`px-2 py-0.5 rounded-full capitalize border ${
+                                editingBook.bindingStyle === st ? 'bg-[#4A2C6B] text-white border-[#4A2C6B]' : 'bg-[#FCF9FF] border-[#DECFF0]'
+                              }`}
+                            >
+                              {st}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#492E66]">
+                          <span>Foil:</span>
+                          {[
+                            ['gold', 'Gold'],
+                            ['silver', 'Silver'],
+                            ['rose', 'Lilac Rose'],
+                          ].map(([fk, fl]) => (
+                            <button
+                              key={fk}
+                              type="button"
+                              onClick={() => setEditingBook((b) => ({ ...b, foilColor: fk }))}
+                              className={`px-2 py-0.5 rounded-full border ${
+                                editingBook.foilColor === fk ? 'bg-[#4A2C6B] text-white border-[#4A2C6B]' : 'bg-[#FCF9FF] border-[#DECFF0]'
+                              }`}
+                            >
+                              {fl}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#492E66]">Personal Notes</label>
+                  <textarea
+                    rows={2}
+                    value={editingBook.notes}
+                    onChange={(e) => setEditingBook((b) => ({ ...b, notes: e.target.value }))}
+                    className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                  />
+                </div>
+
+                <button type="submit" className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest">
+                  Save Volume to Library
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* MODAL: Quick Book Preview */}
+          {selectedBookDetail && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="paper-card gold-border rounded-2xl max-w-lg w-full p-6 space-y-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex gap-4">
+                    {renderBookCoverVisual(selectedBookDetail, true)}
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#8B68B5]">{selectedBookDetail.shelf}</span>
+                      <h3 className="font-cursive text-3xl text-[#321C47] leading-tight">{selectedBookDetail.title}</h3>
+                      <p className="text-xs italic text-[#7C609C]">{selectedBookDetail.author} · {selectedBookDetail.genre}</p>
+                    </div>
+                  </div>
+                  <button onClick={() => setSelectedBookDetail(null)}><Icon name="X" size={18} /></button>
+                </div>
+                <p className="text-xs text-[#492E66] leading-relaxed bg-[#F6EFFC] p-3 rounded-xl border border-[#DECFF0]">
+                  {selectedBookDetail.notes || 'No personal notes inscribed yet.'}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <button
+                    onClick={() => {
+                      setReviewBookId(selectedBookDetail.id);
+                      setSelectedBookDetail(null);
+                      setActiveTab('reading-room');
+                    }}
+                    className="px-4 py-2 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider"
+                  >
+                    Open Guided Review
+                  </button>
+                  <button
+                    onClick={() => {
+                      setEditingBook({ ...selectedBookDetail });
+                      setSelectedBookDetail(null);
+                      setShowBookModal(true);
+                    }}
+                    className="px-4 py-2 rounded-full border border-[#C8B2E3] text-[#492E66] text-xs uppercase tracking-wider"
+                  >
+                    Edit Volume
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL: Create Cocktail */}
+          {showCocktailModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+              <form onSubmit={saveCocktailRecipe} className="paper-card gold-border rounded-2xl max-w-xl w-full p-6 space-y-4 my-8">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">
+                    {cocktailMode === 'book' ? 'Craft Book-Inspired Cocktail' : 'Create House Mixology / Mocktail'}
+                  </h3>
+                  <button type="button" onClick={() => setShowCocktailModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Cocktail Name *</label>
+                    <input
+                      required
+                      type="text"
+                      value={cocktailForm.name}
+                      onChange={(e) => setCocktailForm((f) => ({ ...f, name: e.target.value }))}
+                      placeholder="e.g., The Lavender Bell Jar"
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  {cocktailMode === 'book' ? (
+                    <div>
+                      <label className="text-xs font-semibold text-[#492E66]">Associated Book</label>
+                      <select
+                        value={cocktailForm.bookId}
+                        onChange={(e) => setCocktailForm((f) => ({ ...f, bookId: e.target.value }))}
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      >
+                        <option value="">Select a book...</option>
+                        {books.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}
+                      </select>
+                    </div>
+                  ) : (
+                    <div>
+                      <label className="text-xs font-semibold text-[#492E66]">Occasion or Mood</label>
+                      <input
+                        type="text"
+                        value={cocktailForm.occasion}
+                        onChange={(e) => setCocktailForm((f) => ({ ...f, occasion: e.target.value }))}
+                        placeholder="Rainy evening, garden soirée..."
+                        className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Base Spirit / Infusion</label>
+                    <input
+                      type="text"
+                      value={cocktailForm.baseSpirit}
+                      onChange={(e) => setCocktailForm((f) => ({ ...f, baseSpirit: e.target.value }))}
+                      placeholder="Indigo Gin, Bourbon, Chamomile Tea..."
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Flavor Profile</label>
+                    <input
+                      type="text"
+                      value={cocktailForm.flavorProfile}
+                      onChange={(e) => setCocktailForm((f) => ({ ...f, flavorProfile: e.target.value }))}
+                      placeholder="Smoky, floral, bittersweet..."
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Glassware</label>
+                    <input
+                      type="text"
+                      value={cocktailForm.glassware}
+                      onChange={(e) => setCocktailForm((f) => ({ ...f, glassware: e.target.value }))}
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#492E66]">Garnish</label>
+                    <input
+                      type="text"
+                      value={cocktailForm.garnish}
+                      onChange={(e) => setCocktailForm((f) => ({ ...f, garnish: e.target.value }))}
+                      placeholder="Dried lavender, sugared violets..."
+                      className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                    />
+                  </div>
+                </div>
+
+                <label className="inline-flex items-center gap-2 text-xs text-[#492E66] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={cocktailForm.isMocktail}
+                    onChange={(e) => setCocktailForm((f) => ({ ...f, isMocktail: e.target.checked }))}
+                  />
+                  <span>This is a Zero-Proof Mocktail recipe</span>
+                </label>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#492E66]">Ingredients & Measurements (one per line)</label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={cocktailForm.ingredientsText}
+                    onChange={(e) => setCocktailForm((f) => ({ ...f, ingredientsText: e.target.value }))}
+                    placeholder={'2 oz Empress Indigo Gin\n0.5 oz Crème de Violette\n0.5 oz fresh lemon juice'}
+                    className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#492E66]">Preparation Instructions</label>
+                  <textarea
+                    rows={2}
+                    value={cocktailForm.instructions}
+                    onChange={(e) => setCocktailForm((f) => ({ ...f, instructions: e.target.value }))}
+                    className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-[#492E66]">
+                    {cocktailMode === 'book' ? 'Why This Drink Represents the Book' : 'Tasting Notes & Modifications'}
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={cocktailForm.bookConnection}
+                    onChange={(e) => setCocktailForm((f) => ({ ...f, bookConnection: e.target.value }))}
+                    placeholder="What character, atmosphere, or theme inspired this pour?"
+                    className="w-full mt-1 p-2 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-xs"
+                  />
+                </div>
+
+                <button type="submit" className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest">
+                  Save to Cocktail Parlor
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* MODAL: Backup & Transfer Across Devices */}
+          {showBackupModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="paper-card gold-border rounded-2xl max-w-md w-full p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">Sanctuary Backup & Transfer</h3>
+                  <button onClick={() => setShowBackupModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+
+                <p className="text-xs text-[#492E66] leading-relaxed">
+                  Your private library, guided reviews, cocktail recipes, and journal entries automatically save inside your browser. Use the buttons below to export or restore a portable <strong>.JSON</strong> backup file between your computer, phone, and tablet.
+                </p>
+
+                <div className="flex flex-wrap gap-2.5 pt-2">
+                  <button
+                    onClick={exportJsonBackup}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-wider hover:bg-[#361E52]"
+                  >
+                    <Icon name="Download" size={14} className="text-[#E6C77A]" /> Export .JSON Backup
+                  </button>
+                  <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#C8B2E3] bg-[#FCF9FF] text-xs text-[#321C47] uppercase tracking-wider hover:bg-[#F3E9FF] cursor-pointer">
+                    <Icon name="Upload" size={14} /> Import .JSON
+                    <input type="file" accept=".json,application/json" onChange={handleImportJsonBackup} className="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* MODAL: Import Goodreads Reading List (CSV) */}
+          {showGoodreadsModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+              <div className="paper-card gold-border rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B68B5]">Library Importer</span>
+                    <h3 className="font-cursive text-3xl text-[#321C47]">Import Goodreads Reading List</h3>
+                  </div>
+                  <button onClick={() => { setShowGoodreadsModal(false); setGoodreadsPreview([]); setGoodreadsFileName(''); }}>
+                    <Icon name="X" size={18} />
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#F5EEFC] border border-[#DECFF0] text-xs text-[#492E66] space-y-1.5">
+                  <p className="font-semibold text-[#321C47]">How to export your Goodreads library:</p>
+                  <ol className="list-decimal list-inside space-y-1 text-[11px] leading-relaxed">
+                    <li>Go to <strong>Goodreads.com → My Books</strong>.</li>
+                    <li>In the left sidebar under <em>Tools</em>, click <strong>Import and Export</strong>.</li>
+                    <li>Click <strong>Export Library</strong> to download your <code>goodreads_library_export.csv</code> file.</li>
+                    <li>Upload that CSV file below—your titles, authors, shelves, ratings, page counts, dates, and reviews will be mapped automatically into purple-bound editions.</li>
+                  </ol>
+                </div>
+
+                <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-[#B497D6] bg-[#FCF9FF] hover:bg-[#F3E9FF]/60 transition cursor-pointer text-center">
+                  <Icon name="Upload" size={24} className="text-[#734F9E]" />
+                  <span className="text-xs font-semibold text-[#321C47]">
+                    {goodreadsFileName ? `Selected: ${goodreadsFileName}` : 'Click to choose your Goodreads .CSV file'}
+                  </span>
+                  <span className="text-[11px] text-[#7C609C]">Supports read, currently-reading, to-read, ratings & reviews</span>
+                  <input type="file" accept=".csv,text/csv" onChange={handleGoodreadsFileUpload} className="hidden" />
+                </label>
+
+                {goodreadsPreview.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#321C47]">
+                        Preview: {goodreadsPreview.filter((b) => !b.isDuplicate).length} new book(s) ready to shelve
+                        {goodreadsPreview.some((b) => b.isDuplicate) && (
+                          <span className="text-[#7C609C] font-normal">
+                            {' '}({goodreadsPreview.filter((b) => b.isDuplicate).length} already on your shelves)
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1">
+                      {goodreadsPreview.map((b) => (
+                        <div
+                          key={b.id}
+                          className={`p-2.5 rounded-xl border flex items-center justify-between gap-3 text-xs ${
+                            b.isDuplicate
+                              ? 'bg-[#EFEAF5] border-[#DECFF0] opacity-60'
+                              : 'bg-[#FCF9FF] border-[#D4BEEB]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-3 h-7 rounded-sm shrink-0" style={{ backgroundColor: b.spineColor }} />
+                            <div className="min-w-0">
+                              <div className="font-semibold text-[#321C47] truncate">{b.title}</div>
+                              <div className="text-[10px] text-[#7C609C] truncate">{b.author} · {b.pageCount} pp.</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EDE3F9] text-[10px] text-[#583A7E]">
+                              {b.isDuplicate ? 'Already Added' : b.shelf}
+                            </span>
+                            {b.rating > 0 && <span className="text-[#C4A052] text-[11px]">{b.rating}★</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      onClick={confirmGoodreadsImport}
+                      className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest hover:bg-[#361E52] transition"
+                    >
+                      Shelve {goodreadsPreview.filter((b) => !b.isDuplicate).length} New Volume(s)
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* MODAL: Add to Home Screen Guide */}
+          {showInstallModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="paper-card gold-border rounded-2xl max-w-md w-full p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">Add to Your Home Screen</h3>
+                  <button onClick={() => setShowInstallModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+
+                <p className="text-xs text-[#492E66] leading-relaxed">
+                  Pin <strong>{settings.nookName}</strong> directly onto your phone, iPad, or desktop so it opens like a dedicated private book-nook app:
+                </p>
+
+                <div className="space-y-2.5 text-xs text-[#321C47] bg-[#F5EEFC] p-4 rounded-xl border border-[#DECFF0]">
+                  <p><strong>iPhone & iPad (Safari):</strong> Tap the <strong>Share</strong> icon (square with upward arrow), scroll down, and tap <strong>“Add to Home Screen”</strong>.</p>
+                  <p><strong>Android (Chrome):</strong> Tap the <strong>⋮ menu</strong> in the top-right corner and choose <strong>“Add to Home screen”</strong> or <strong>“Install app”</strong>.</p>
+                  <p><strong>Mac / Windows Desktop:</strong> Bookmark this page or drag the downloaded <code>the-velvet-bookmark.html</code> file onto your desktop or dock.</p>
+                </div>
+
+                <button
+                  onClick={() => setShowInstallModal(false)}
+                  className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          )}
+          {/* MODAL: Quick Cloud Setup Guide */}
+          {showCloudModal && (
+            <div className="fixed inset-0 z-50 bg-[#1A0D29]/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="paper-card gold-border rounded-2xl max-w-md w-full p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-cursive text-3xl text-[#321C47]">One Quick Step Left</h3>
+                  <button onClick={() => setShowCloudModal(false)}><Icon name="X" size={18} /></button>
+                </div>
+                <p className="text-xs text-[#492E66] leading-relaxed">
+                  Everything for Cloud Sync is already wired into this file! To turn it on, open this HTML file in Notepad or VS Code and paste your <code>firebaseConfig</code> values near the bottom where it says:
+                </p>
+                <div className="p-3 rounded-xl bg-[#F5EEFC] border border-[#DECFF0] text-[11px] font-mono text-[#321C47]">
+                  // PASTE YOUR FIREBASE CONFIG HERE
+                </div>
+                <p className="text-xs text-[#7C609C] leading-relaxed">
+                  Once saved and refreshed, clicking <strong>Connect Cloud</strong> will sign you in with Google and sync your library automatically across all your devices.
+                </p>
+                <button
+                  onClick={() => setShowCloudModal(false)}
+                  className="w-full py-2.5 rounded-full bg-[#4A2C6B] text-[#FAF5FF] text-xs uppercase tracking-widest"
+                >
+                  Got It
+                </button>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
