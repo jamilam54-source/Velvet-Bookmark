@@ -681,6 +681,7 @@
       // Guided Review state
       const [reviewBookId, setReviewBookId] = useState('book-1');
       const [reviewStep, setReviewStep] = useState(0);
+      const [reviewMode, setReviewMode] = useState('fiction'); // 'fiction' | 'nonfiction'
       const [showSpoilers, setShowSpoilers] = useState(false);
       const [reviewDraft, setReviewDraft] = useState({
         firstImpressions: { whyChose: '', expectations: '', openingHook: '', writingImpression: '' },
@@ -1654,13 +1655,25 @@ Recommend exactly 4 books they will adore. Respond ONLY with a valid JSON array 
       ];
 
       const REVIEW_STEPS = [
-        { key: 'firstImpressions', title: 'I. First Impressions', subtitle: 'The allure that drew you to open the cover' },
-        { key: 'readingExperience', title: 'II. Reading Experience', subtitle: 'Pacing, atmosphere, and emotional resonance' },
-        { key: 'characterCorner', title: 'III. Character Corner', subtitle: 'Souls, loyalties, and unforgettable dynamics' },
-        { key: 'themes', title: 'IV. Themes & Interpretations', subtitle: 'Hidden truths and echoes left behind' },
-        { key: 'favoriteMoments', title: 'V. Favorite Moments & Quotes', subtitle: 'Passages worth underlining in violet ink' },
-        { key: 'finalThoughts', title: 'VI. Final Verdict & Spoilers', subtitle: 'Your closing judgment and spoiler vault' },
-      ];
+        const FICTION_REVIEW_STEPS = [
+  { key: 'firstImpressions', title: 'I. The Hook & First Vibes', subtitle: 'What dragged you into this mess' },
+  { key: 'readingExperience', title: 'II. Chemistry & Romance', subtitle: 'Butterflies, tension, and red flags' },
+  { key: 'characterCorner', title: 'III. Drama & Call-Outs', subtitle: 'Who is getting a talking-to today' },
+  { key: 'themes', title: 'IV. Cliffhangers & Jaw-Drops', subtitle: 'Twists that ruined your sleep' },
+  { key: 'favoriteMoments', title: 'V. Lines I Underlined', subtitle: 'Quotes living in your head rent-free' },
+  { key: 'finalThoughts', title: 'VI. Closing Remarks', subtitle: 'Final pitch & unhinged spoiler vault' },
+];
+
+const NONFICTION_REVIEW_STEPS = [
+  { key: 'firstImpressions', title: 'I. Today’s Topic', subtitle: 'Why we’re here & what this is about' },
+  { key: 'readingExperience', title: 'II. Big Takeaways', subtitle: 'The syllabus everyone needs to know' },
+  { key: 'characterCorner', title: 'III. Receipts & Examples', subtitle: 'Best stories and whiteboard quotes' },
+  { key: 'themes', title: 'IV. Real Talk & Pushback', subtitle: 'What nailed it vs. what dragged' },
+  { key: 'favoriteMoments', title: 'V. Audience Homework', subtitle: 'How I’m applying this to real life' },
+  { key: 'finalThoughts', title: 'VI. Final Verdict', subtitle: 'Summary & what to read next' },
+];
+
+const REVIEW_STEPS = reviewMode === 'nonfiction' ? NONFICTION_REVIEW_STEPS : FICTION_REVIEW_STEPS;
 
       const filteredShelfBooks = books.filter((b) => {
         const matchesShelf =
@@ -2495,6 +2508,34 @@ Recommend exactly 4 books they will adore. Respond ONLY with a valid JSON array 
                 <h2 className="font-cursive text-4xl text-[#321C47]">The Reading Room</h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+  <div className="inline-flex rounded-full bg-[#EDE3F9] p-1 border border-[#D4BEEB]">
+    <button
+      type="button"
+      onClick={() => { setReviewMode('fiction'); setReviewStep(0); }}
+      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        reviewMode === 'fiction'
+          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
+          : 'text-[#492E66] hover:text-[#321C47]'
+      }`}
+    >
+      Fiction · Spill the Tea
+    </button>
+    <button
+      type="button"
+      onClick={() => { setReviewMode('nonfiction'); setReviewStep(0); }}
+      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        reviewMode === 'nonfiction'
+          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
+          : 'text-[#492E66] hover:text-[#321C47]'
+      }`}
+    >
+      Nonfiction · Lecture Mode
+    </button>
+  </div>
+  <select
+    value={reviewBookId}
+    ...
                 <select
                   value={reviewBookId}
                   onChange={(e) => {
@@ -2554,118 +2595,34 @@ Recommend exactly 4 books they will adore. Respond ONLY with a valid JSON array 
                 )}
               </div>
 
-              {reviewStep === 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {[
-                    ['whyChose', 'Why did I choose this book?'],
-                    ['expectations', 'What were my expectations before opening it?'],
-                    ['openingHook', 'Did the opening pages capture my attention?'],
-                    ['writingImpression', 'What was my initial impression of the writing style?'],
-                  ].map(([field, label]) => (
-                    <div key={field} className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
-                      <textarea
-                        rows={3}
-                        value={reviewDraft.firstImpressions[field]}
-                        onChange={(e) => updateSectionField('firstImpressions', field, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
-                        placeholder="Write your reflection here..."
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {reviewStep === 1 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {[
-                    ['loved', 'What did I love most about this book?'],
-                    ['disliked', 'What did I dislike or wish were different?'],
-                    ['pacing', 'Was the pacing enjoyable?'],
-                    ['characterConnection', 'Did I connect deeply with the characters?'],
-                    ['emotions', 'What emotions did the story evoke?'],
-                    ['metExpectations', 'Did the story meet my expectations?'],
-                  ].map(([field, label]) => (
-                    <div key={field} className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
-                      <textarea
-                        rows={3}
-                        value={reviewDraft.readingExperience[field]}
-                        onChange={(e) => updateSectionField('readingExperience', field, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {reviewStep === 2 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {[
-                    ['favoriteChar', 'Favorite character & why'],
-                    ['leastFavoriteChar', 'Least favorite character'],
-                    ['mostRelatable', 'Most relatable character'],
-                    ['bestDevelopment', 'Best character development arc'],
-                    ['favoriteDynamic', 'Favorite relationship or dynamic'],
-                  ].map(([field, label]) => (
-                    <div key={field} className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
-                      <textarea
-                        rows={3}
-                        value={reviewDraft.characterCorner[field]}
-                        onChange={(e) => updateSectionField('characterCorner', field, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {reviewStep === 3 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {[
-                    ['majorThemes', 'Major themes woven through the story'],
-                    ['hiddenMeanings', 'Hidden meanings or symbolism'],
-                    ['importantMessages', 'Important messages'],
-                    ['personalConnections', 'Personal connections to my own life'],
-                    ['learned', 'What I learned from this volume'],
-                    ['willRemember', 'What I will remember years from now'],
-                  ].map(([field, label]) => (
-                    <div key={field} className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
-                      <textarea
-                        rows={3}
-                        value={reviewDraft.themes[field]}
-                        onChange={(e) => updateSectionField('themes', field, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {reviewStep === 4 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {[
-                    ['favoriteScenes', 'Favorite scenes'],
-                    ['favoriteQuotes', 'Favorite quotes'],
-                    ['memorablePassage', 'Most memorable passage'],
-                    ['biggestSurprise', 'Biggest surprise'],
-                    ['plotTwists', 'Plot twists that stunned me'],
-                    ['emotionalMoments', 'Moments that made me emotional'],
-                  ].map(([field, label]) => (
-                    <div key={field} className="space-y-1.5">
-                      <label className="text-xs font-semibold text-[#492E66]">{label}</label>
-                      <textarea
-                        rows={3}
-                        value={reviewDraft.favoriteMoments[field]}
-                        onChange={(e) => updateSectionField('favoriteMoments', field, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-[#FCF9FF] border border-[#DECFF0] text-sm text-[#321C47] focus:outline-none focus:border-[#8B68B5]"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-3">
+  <div className="inline-flex rounded-full bg-[#EDE3F9] p-1 border border-[#D4BEEB]">
+    <button
+      type="button"
+      onClick={() => { setReviewMode('fiction'); setReviewStep(0); }}
+      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        reviewMode === 'fiction'
+          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
+          : 'text-[#492E66] hover:text-[#321C47]'
+      }`}
+    >
+      Fiction · Spill the Tea
+    </button>
+    <button
+      type="button"
+      onClick={() => { setReviewMode('nonfiction'); setReviewStep(0); }}
+      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
+        reviewMode === 'nonfiction'
+          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
+          : 'text-[#492E66] hover:text-[#321C47]'
+      }`}
+    >
+      Nonfiction · Lecture Mode
+    </button>
+  </div>
+  <select
+    value={reviewBookId}
+    ...
 
               {reviewStep === 5 && (
                 <div className="space-y-6">
