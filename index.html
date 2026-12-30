@@ -1654,27 +1654,25 @@ Recommend exactly 4 books they will adore. Respond ONLY with a valid JSON array 
         { id: 'recap', label: 'Yearly Recap', icon: 'BarChart3' },
       ];
 
-      const REVIEW_STEPS = [
-        const FICTION_REVIEW_STEPS = [
-  { key: 'firstImpressions', title: 'I. The Hook & First Vibes', subtitle: 'What dragged you into this mess' },
-  { key: 'readingExperience', title: 'II. Chemistry & Romance', subtitle: 'Butterflies, tension, and red flags' },
-  { key: 'characterCorner', title: 'III. Drama & Call-Outs', subtitle: 'Who is getting a talking-to today' },
-  { key: 'themes', title: 'IV. Cliffhangers & Jaw-Drops', subtitle: 'Twists that ruined your sleep' },
-  { key: 'favoriteMoments', title: 'V. Lines I Underlined', subtitle: 'Quotes living in your head rent-free' },
-  { key: 'finalThoughts', title: 'VI. Closing Remarks', subtitle: 'Final pitch & unhinged spoiler vault' },
-];
+      const FICTION_REVIEW_STEPS = [
+        { key: 'firstImpressions', title: 'I. The Hook & First Vibes', subtitle: 'What dragged you into this mess' },
+        { key: 'readingExperience', title: 'II. Chemistry & Romance', subtitle: 'Butterflies, tension, and red flags' },
+        { key: 'characterCorner', title: 'III. Drama & Call-Outs', subtitle: 'Who is getting a talking-to today' },
+        { key: 'themes', title: 'IV. Cliffhangers & Jaw-Drops', subtitle: 'Twists that ruined your sleep' },
+        { key: 'favoriteMoments', title: 'V. Lines I Underlined', subtitle: 'Quotes living in your head rent-free' },
+        { key: 'finalThoughts', title: 'VI. Closing Remarks', subtitle: 'Final pitch & unhinged spoiler vault' },
+      ];
 
-const NONFICTION_REVIEW_STEPS = [
-  { key: 'firstImpressions', title: 'I. Today’s Topic', subtitle: 'Why we’re here & what this is about' },
-  { key: 'readingExperience', title: 'II. Big Takeaways', subtitle: 'The syllabus everyone needs to know' },
-  { key: 'characterCorner', title: 'III. Receipts & Examples', subtitle: 'Best stories and whiteboard quotes' },
-  { key: 'themes', title: 'IV. Real Talk & Pushback', subtitle: 'What nailed it vs. what dragged' },
-  { key: 'favoriteMoments', title: 'V. Audience Homework', subtitle: 'How I’m applying this to real life' },
-  { key: 'finalThoughts', title: 'VI. Final Verdict', subtitle: 'Summary & what to read next' },
-];
+      const NONFICTION_REVIEW_STEPS = [
+        { key: 'firstImpressions', title: 'I. Today’s Topic', subtitle: 'Why we’re here & what this is about' },
+        { key: 'readingExperience', title: 'II. Big Takeaways', subtitle: 'The syllabus everyone needs to know' },
+        { key: 'characterCorner', title: 'III. Receipts & Examples', subtitle: 'Best stories and whiteboard quotes' },
+        { key: 'themes', title: 'IV. Real Talk & Pushback', subtitle: 'What nailed it vs. what dragged' },
+        { key: 'favoriteMoments', title: 'V. Audience Homework', subtitle: 'How I’m applying this to real life' },
+        { key: 'finalThoughts', title: 'VI. Final Verdict', subtitle: 'Summary & what to read next' },
+      ];
 
-const REVIEW_STEPS = reviewMode === 'nonfiction' ? NONFICTION_REVIEW_STEPS : FICTION_REVIEW_STEPS;
-
+      const REVIEW_STEPS = reviewMode === 'nonfiction' ? NONFICTION_REVIEW_STEPS : FICTION_REVIEW_STEPS;
       const filteredShelfBooks = books.filter((b) => {
         const matchesShelf =
           selectedShelf === 'All'
@@ -2533,9 +2531,7 @@ const REVIEW_STEPS = reviewMode === 'nonfiction' ? NONFICTION_REVIEW_STEPS : FIC
       Nonfiction · Lecture Mode
     </button>
   </div>
-  <select
-    value={reviewBookId}
-    ...
+  
                 <select
                   value={reviewBookId}
                   onChange={(e) => {
@@ -2595,34 +2591,110 @@ const REVIEW_STEPS = reviewMode === 'nonfiction' ? NONFICTION_REVIEW_STEPS : FIC
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-  <div className="inline-flex rounded-full bg-[#EDE3F9] p-1 border border-[#D4BEEB]">
-    <button
-      type="button"
-      onClick={() => { setReviewMode('fiction'); setReviewStep(0); }}
-      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
-        reviewMode === 'fiction'
-          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
-          : 'text-[#492E66] hover:text-[#321C47]'
-      }`}
-    >
-      Fiction · Spill the Tea
-    </button>
-    <button
-      type="button"
-      onClick={() => { setReviewMode('nonfiction'); setReviewStep(0); }}
-      className={`px-3 py-1 rounded-full text-[11px] font-medium transition ${
-        reviewMode === 'nonfiction'
-          ? 'bg-[#4A2C6B] text-[#FAF5FF] shadow-sm'
-          : 'text-[#492E66] hover:text-[#321C47]'
-      }`}
-    >
-      Nonfiction · Lecture Mode
-    </button>
-  </div>
-  <select
-    value={reviewBookId}
-    ...
+              {reviewStep === 0 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#62487A]">
+                      {reviewMode === 'nonfiction' ? 'Why did you pick this up?' : 'What dragged you into this book?'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewDraft.firstImpressions || ''}
+                      onChange={(e) => setReviewDraft({ ...reviewDraft, firstImpressions: e.target.value })}
+                      placeholder={
+                        reviewMode === 'nonfiction'
+                          ? 'What problem, topic, or curiosity brought you here?'
+                          : 'The trope, the cover, BookTok peer pressure, or pure chaos...'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FCF9FF] border border-[#D4BEEB] text-sm text-[#321C47] focus:outline-none focus:border-[#4A2C6B]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {reviewStep === 1 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#62487A]">
+                      {reviewMode === 'nonfiction' ? 'Big Takeaways & Core Concepts' : 'Chemistry, Tension & Red Flags'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewDraft.readingExperience || ''}
+                      onChange={(e) => setReviewDraft({ ...reviewDraft, readingExperience: e.target.value })}
+                      placeholder={
+                        reviewMode === 'nonfiction'
+                          ? 'What are the 2–3 main ideas everyone needs to know?'
+                          : 'Who gave you butterflies, who raised your blood pressure, and how was the pacing?'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FCF9FF] border border-[#D4BEEB] text-sm text-[#321C47] focus:outline-none focus:border-[#4A2C6B]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {reviewStep === 2 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#62487A]">
+                      {reviewMode === 'nonfiction' ? 'Best Receipts, Stories & Examples' : 'Character Drama & Call-Outs'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewDraft.characterCorner || ''}
+                      onChange={(e) => setReviewDraft({ ...reviewDraft, characterCorner: e.target.value })}
+                      placeholder={
+                        reviewMode === 'nonfiction'
+                          ? 'Which case studies, anecdotes, or data points actually stuck with you?'
+                          : 'Who deserves a standing ovation and who needs a serious talking-to?'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FCF9FF] border border-[#D4BEEB] text-sm text-[#321C47] focus:outline-none focus:border-[#4A2C6B]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {reviewStep === 3 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#62487A]">
+                      {reviewMode === 'nonfiction' ? 'Real Talk: What Nailed It vs. What Dragged' : 'Cliffhangers, Twists & Jaw-Drops'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewDraft.themes || ''}
+                      onChange={(e) => setReviewDraft({ ...reviewDraft, themes: e.target.value })}
+                      placeholder={
+                        reviewMode === 'nonfiction'
+                          ? 'Any chapters that felt like filler, or ideas you pushed back on?'
+                          : 'The moments that ruined your sleep schedule or had you staring at the wall...'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FCF9FF] border border-[#D4BEEB] text-sm text-[#321C47] focus:outline-none focus:border-[#4A2C6B]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {reviewStep === 4 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium uppercase tracking-wider text-[#62487A]">
+                      {reviewMode === 'nonfiction' ? 'Audience Homework & Real-Life Application' : 'Lines I Underlined'}
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewDraft.favoriteMoments || ''}
+                      onChange={(e) => setReviewDraft({ ...reviewDraft, favoriteMoments: e.target.value })}
+                      placeholder={
+                        reviewMode === 'nonfiction'
+                          ? 'How are you actually applying this book to your life or routine?'
+                          : 'Drop the quotes living in your head rent-free...'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-[#FCF9FF] border border-[#D4BEEB] text-sm text-[#321C47] focus:outline-none focus:border-[#4A2C6B]"
+                    />
+                  </div>
+                </div>
+              )}
 
               {reviewStep === 5 && (
                 <div className="space-y-6">
